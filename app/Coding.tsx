@@ -13,6 +13,9 @@ const initial = {
   leetcode: snapshot.leetcode,
   github: {
     repos: gh.repos,
+    recent: [...gh.repositories]
+      .sort((a, b) => (b.pushed ?? "").localeCompare(a.pushed ?? ""))
+      .slice(0, 3),
     updated: gh.updated,
     stars: gh.repositories.reduce((a, r) => a + r.stars, 0),
     languages: new Set(gh.repositories.map((r) => r.language).filter(Boolean))
@@ -21,7 +24,12 @@ const initial = {
 };
 function updated(iso: string) {
   // Fixed UTC+05:30 keeps server and browser text identical.
-  return new Date(Date.parse(iso)+19800000).toISOString().slice(0,16).replace("T"," ")+" IST";
+  return (
+    new Date(Date.parse(iso) + 19800000)
+      .toISOString()
+      .slice(0, 16)
+      .replace("T", " ") + " IST"
+  );
 }
 export default function Coding() {
   const [stats, setStats] = useState(initial);
@@ -129,6 +137,23 @@ function Dashboard({
                 {lc.activeDays} active days · {lc.streak}-day streak over the
                 past year
               </p>
+              <div className="months">
+                {days
+                  .filter((_, i) => i % 7 === 0)
+                  .map((d, i) => {
+                    const date = new Date(d.date);
+                    return (
+                      <span key={d.date}>
+                        {date.getUTCDate() <= 7 && i < 24
+                          ? date.toLocaleString("en", {
+                              month: "short",
+                              timeZone: "UTC",
+                            })
+                          : ""}
+                      </span>
+                    );
+                  })}
+              </div>
               <div
                 className="cp-grid"
                 role="img"
@@ -191,7 +216,32 @@ function Dashboard({
           )}
           {view === 2 && (
             <>
-              <p>{lc.contests.length} contests</p>
+              <p>
+                {lc.contests.length} contests · Problems solved in the latest{" "}
+                {Math.min(lc.contests.length, 12)}
+              </p>
+              <div className="performance">
+                {lc.contests.slice(-12).map((c) => (
+                  <div
+                    key={c.contest.title}
+                    title={c.contest.title}
+                    aria-label={
+                      c.contest.title + " " + c.problemsSolved + " solved"
+                    }
+                    role="img"
+                  >
+                    <span
+                      style={{
+                        height:
+                          (c.problemsSolved / Math.max(1, c.totalProblems)) *
+                            72 +
+                          "px",
+                      }}
+                    />
+                    {c.problemsSolved}
+                  </div>
+                ))}
+              </div>
 
               <details>
                 <summary>Contest results</summary>
@@ -218,14 +268,26 @@ function Dashboard({
         <div>
           <strong>{github.repos}</strong> public repositories
         </div>
-        <div>
-          <strong>{github.stars}</strong> stars
-        </div>
+        {github.stars > 0 && (
+          <div>
+            <strong>{github.stars}</strong> stars
+          </div>
+        )}
         <div>
           <strong>{github.languages}</strong> primary languages
         </div>
       </div>
       <small>
+        {github.recent?.length > 0 && (
+          <span className="recent">
+            Recent pushes{" "}
+            {github.recent.map((r) => (
+              <a key={r.name} href={profile.github + "/" + r.name}>
+                {r.name} ↗
+              </a>
+            ))}
+          </span>
+        )}{" "}
         GitHub data updated{" "}
         <time dateTime={github.updated}>{updated(github.updated)}</time>
       </small>

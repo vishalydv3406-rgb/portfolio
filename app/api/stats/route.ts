@@ -18,6 +18,9 @@ async function refresh() {
     leetcode: lc,
     github: {
       repos: gh.repos,
+      recent: [...gh.repositories]
+        .sort((a, b) => (b.pushed ?? "").localeCompare(a.pushed ?? ""))
+        .slice(0, 3),
       updated: gh.updated,
       stars: gh.repositories.reduce(
         (n: number, r: { stars: number }) => n + r.stars,

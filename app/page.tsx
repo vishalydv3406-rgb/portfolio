@@ -3,8 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import {
   ArrowUpRight,
   Download,
-  Sun,
-  Moon,
+  Mail,
   ArrowRight,
   Menu,
   Search,
@@ -13,7 +12,8 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { motion } from "motion/react";
-import Image from "next/image";
+import Preview, { highlights } from "./Preview";
+import { ThemeButton } from "./Theme";
 import Link from "next/link";
 import p from "../data/profile.json";
 import { work } from "./work";
@@ -22,9 +22,9 @@ import Knot from "./Knot";
 const nav = [
   "Home",
   "Projects",
-  "About",
   "Coding",
   "Skills",
+  "About",
   "Education",
   "Contact",
 ];
@@ -72,16 +72,59 @@ function matches(
       return true;
   }
 }
+const groups: Record<string, string[]> = {
+  Languages: ["C++", "Java", "Python", "JavaScript", "TypeScript"],
+  Frontend: ["React", "Redux", "Streamlit"],
+  Backend: [
+    "Spring Boot",
+    "Node.js",
+    "Express",
+    "FastAPI",
+    "Auth0",
+    "WebSockets",
+    "Socket.IO",
+  ],
+  Databases: ["PostgreSQL", "MongoDB", "SQLite", "SQL"],
+  "Applied AI": [
+    "RAG",
+    "Gemini",
+    "BM25",
+    "Text embeddings",
+    "Hybrid search",
+    "Reciprocal rank fusion",
+    "Bayesian knowledge tracing",
+  ],
+  "Machine learning": [
+    "PyTorch",
+    "scikit-learn",
+    "pandas",
+    "NumPy",
+    "LSTM",
+    "XGBoost",
+    "Model evaluation",
+    "TF-IDF",
+    "Recommendation systems",
+    "Collaborative filtering",
+    "Time series forecasting",
+  ],
+  "Build & testing": ["Docker", "CMake", "JUnit"],
+  "Algorithms & networks": ["Dynamic programming", "PCAP"],
+};
+const skills = [...new Set(work.flatMap((x) => [...x.stack, ...x.ai]))];
+const email = "vishalydv3406@gmail.com";
 export default function Page() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const visible = ordered.filter((x) => matches(x, filter));
-  const [light, toggle] = useState(false),
+  const [current, select] = useState("home"),
+    [copied, copy] = useState(""),
     [q, query] = useState(""),
     [skill, choose] = useState("RAG");
   const dialog = useRef<HTMLDialogElement>(null);
   function open() {
     query("");
     dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
+    dialog.current?.querySelector("input")?.focus();
   }
   useEffect(() => {
     function key(e: KeyboardEvent) {
@@ -90,11 +133,32 @@ export default function Page() {
         open();
       }
     }
+    function track() {
+      const active = nav.filter(
+        (x) =>
+          (document.getElementById(x.toLowerCase())?.getBoundingClientRect()
+            .top ?? Infinity) <= 120,
+      );
+      select(
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2
+          ? "contact"
+          : (active.at(-1)?.toLowerCase() ?? "home"),
+      );
+    }
+    track();
+    window.addEventListener("scroll", track, { passive: true });
     window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("scroll", track);
+    };
   }, []);
   return (
-    <div className={light ? "shell light" : "shell"} id="home">
+    <div className="shell" id="home">
+      <a href="#projects" className="skip">
+        Skip to projects
+      </a>
       <header>
         <div className="wrap bar">
           <a className="logo" href="#home" aria-label="VY — Vishal Yadav home">
@@ -102,7 +166,13 @@ export default function Page() {
           </a>
           <nav>
             {nav.slice(1).map((x) => (
-              <a key={x} href={"#" + x.toLowerCase()}>
+              <a
+                aria-current={
+                  current === x.toLowerCase() ? "location" : undefined
+                }
+                key={x}
+                href={"#" + x.toLowerCase()}
+              >
                 {x}
               </a>
             ))}
@@ -116,9 +186,7 @@ export default function Page() {
               <Search size={15} />
               Ctrl K
             </button>
-            <button onClick={() => toggle(!light)} aria-label="Toggle theme">
-              {light ? <Moon /> : <Sun />}
-            </button>
+            <ThemeButton />
             <a className="button small" href="/resume.pdf" download>
               Resume <Download size={16} />
             </a>
@@ -128,11 +196,35 @@ export default function Page() {
           </div>
         </div>
       </header>
-      <dialog ref={dialog}>
+      <dialog
+        aria-label="Navigation and search"
+        ref={dialog}
+        onKeyDown={(e) => {
+          const items = Array.from(e.currentTarget.querySelectorAll("a"));
+          if (!items.length) return;
+          const i = items.indexOf(document.activeElement as HTMLAnchorElement);
+          if (e.key === "Enter" && e.target instanceof HTMLInputElement) {
+            e.preventDefault();
+            items[0].click();
+          }
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            items[
+              i < 0
+                ? e.key === "ArrowUp"
+                  ? items.length - 1
+                  : 0
+                : (i + (e.key === "ArrowUp" ? -1 : 1) + items.length) %
+                  items.length
+            ].focus();
+          }
+        }}
+      >
         <div className="bar">
           <input
             aria-label="Search commands"
-            placeholder="Search commands"
+            placeholder="Search projects, skills and pages"
+            autoFocus
             value={q}
             onChange={(e) => query(e.target.value)}
           />
@@ -143,6 +235,12 @@ export default function Page() {
         {Object.entries({
           ...Object.fromEntries(nav.map((x) => [x, "#" + x.toLowerCase()])),
           ...links,
+          ...Object.fromEntries(
+            work.map((x) => [x.title, "/projects/" + x.repo]),
+          ),
+          ...Object.fromEntries(
+            skills.map((s) => ["Skill · " + s, "#examples"]),
+          ),
           "Download resume": "/resume.pdf",
           "Toggle theme": "#",
         })
@@ -155,7 +253,13 @@ export default function Page() {
               onClick={(e) => {
                 if (url === "#") {
                   e.preventDefault();
-                  toggle(!light);
+                  document.getElementById("theme-switch")?.click();
+                }
+                if (x.startsWith("Skill · ")) {
+                  choose(x.slice(8));
+                  requestAnimationFrame(() =>
+                    document.getElementById("examples")?.focus(),
+                  );
                 }
                 dialog.current?.close();
               }}
@@ -170,18 +274,22 @@ export default function Page() {
             <div>
               <div className="eyebrow">
                 <MapPin size={15} />
-                Chennai, India
+                VIT Chennai · CSE · 2028
               </div>
               <h1>
                 Vishal Yadav<span>.</span>
               </h1>
               <h2>
-                Software Engineer <span>/</span> Applied AI
+                Backend Engineering <span>/</span> Applied AI
               </h2>
               <p>
-                I build tools for learning, film discovery and hiring. Explore
-                the code and design decisions behind each project.
+                I build tools that trace answers to course notes, plan movie
+                nights and manage job applications.
               </p>
+              <a className="availability" href="#contact">
+                Open to software engineering internships{" "}
+                <ArrowRight size={15} />
+              </a>
               <div className="actions">
                 <motion.a
                   whileHover={{ y: -2 }}
@@ -229,67 +337,46 @@ export default function Page() {
             {visible.map((x) => {
               const i = ordered.indexOf(x);
               return (
-                <article key={x.repo}>
-                  <Link href={"/projects/" + x.repo}>
-                    {x.image ? (
-                      <div className={"shot s" + x.image}>
-                        <Image
-                          src={"/" + x.image + ".png"}
-                          alt={x.title + " interface"}
-                          width={1360}
-                          height={850}
-                        />
-                      </div>
-                    ) : (
-                      <div className={"blueprint bp" + i} aria-hidden="true">
-                        <span>
-                          {
-                            [
-                              "",
-                              "",
-                              "Hiring",
-                              "Forecast",
-                              "Research",
-                              "Networking",
-                              "Messaging",
-                              "Collaboration",
-                            ][i]
-                          }
-                        </span>
-                        <b>
-                          {
-                            [
-                              "",
-                              "",
-                              "01 → 02 → 03",
-                              "",
-                              "PDF → [1]",
-                              "0x45  0x00",
-                              "A ⇄ B",
-                              "✎  +  ↗",
-                            ][i]
-                          }
-                        </b>
+                <article className={i < 3 ? "feature" : "compact"} key={x.repo}>
+                  <Link
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="visual"
+                    href={"/projects/" + x.repo}
+                  >
+                    <Preview project={x} />
+                  </Link>
+                  <div className="copy">
+                    {i < 3 && (
+                      <div className="eyebrow">
+                        0{i + 1} / {["Applied AI", "Algorithms", "Backend"][i]}
                       </div>
                     )}
-                    <h3>
-                      {x.title} <ArrowUpRight />
-                    </h3>
-                  </Link>
-                  <p>{x.summary}</p>
-                  <details className="quick">
-                    <summary>Engineering notes</summary>
-                    <p>{x.result}</p>
-                  </details>
-                  <div className="tags">
-                    {x.stack.slice(0, 3).map((s) => (
-                      <span key={s}>{s}</span>
-                    ))}
-                  </div>
-                  <div className="links">
-                    <Link href={"/projects/" + x.repo}>Case study</Link>
-                    <a href={p.github + "/" + x.repo}>Source</a>
-                    {x.live && <a href={x.live}>Live demo</a>}
+                    <Link href={"/projects/" + x.repo}>
+                      <h3>
+                        {x.title} <ArrowUpRight />
+                      </h3>
+                    </Link>
+                    <p>{x.summary}</p>
+                    <p className="decision">{highlights[x.repo]}</p>
+                    <details className="quick">
+                      <summary>Engineering notes</summary>
+                      <p>{x.result}</p>
+                    </details>
+                    <div className="tags">
+                      {x.stack.slice(0, 3).map((s) => (
+                        <span key={s}>{s}</span>
+                      ))}
+                    </div>
+                    <div className="links">
+                      <Link href={"/projects/" + x.repo}>Case study</Link>
+                      <a href={p.github + "/" + x.repo}>Source</a>
+                      {x.live && (
+                        <a className="demo" href={x.live}>
+                          Live demo ↗
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
@@ -299,44 +386,54 @@ export default function Page() {
         <Coding />
         <section className="wrap blocky" id="skills">
           <h2>Technical skills</h2>
-          <h3>AI &amp; machine learning</h3>
-          <div className="tags">
-            {Array.from(new Set(work.flatMap((x) => x.ai))).map((s) => (
-              <button
-                key={s}
-                aria-pressed={s === skill}
-                onClick={() => choose(s)}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-          <h3>Languages, frameworks &amp; tools</h3>
-          <div className="tags">
-            {Array.from(new Set(work.flatMap((x) => x.stack))).map((s) => (
-              <button
-                key={s}
-                aria-pressed={s === skill}
-                onClick={() => choose(s)}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-          <div className="evidence" aria-live="polite">
-            <strong>Projects using {skill}</strong>
-            {work
-              .filter((x) => x.stack.includes(skill) || x.ai.includes(skill))
-              .map((x) => (
-                <Link
-                  className="result"
-                  key={x.repo}
-                  href={"/projects/" + x.repo}
-                >
-                  {x.title}
-                  <ArrowUpRight size={17} />
-                </Link>
+          <div className="skill-layout">
+            <div>
+              {Object.entries(groups).map(([name, tags]) => (
+                <div className="skill-row" key={name}>
+                  <h3>{name}</h3>
+                  <div className="tags">
+                    {tags
+                      .filter((s) => skills.includes(s))
+                      .map((s) => (
+                        <button
+                          key={s}
+                          aria-pressed={s === skill}
+                          onClick={() => {
+                            choose(s);
+                            if (matchMedia("(max-width:900px)").matches)
+                              requestAnimationFrame(() =>
+                                document.getElementById("examples")?.focus(),
+                              );
+                          }}
+                        >
+                          {s}
+                        </button>
+                      ))}
+                  </div>
+                </div>
               ))}
+            </div>
+            <div
+              tabIndex={-1}
+              id="examples"
+              className="evidence"
+              aria-live="polite"
+            >
+              <strong>Projects using {skill}</strong>
+              {work
+                .filter((x) => x.stack.includes(skill) || x.ai.includes(skill))
+                .map((x) => (
+                  <Link
+                    className="result"
+                    key={x.repo}
+                    href={"/projects/" + x.repo}
+                  >
+                    <span>
+                      {x.title} ↗<small>{highlights[x.repo]}</small>
+                    </span>
+                  </Link>
+                ))}
+            </div>
           </div>
         </section>
         <div className="wrap bio blocky">
@@ -361,11 +458,38 @@ export default function Page() {
           </section>
         </div>
         <section className="wrap blocky" id="contact">
-          <h2>Get in touch</h2>
-          <a className="button primary" href={p.linkedin}>
-            Connect on LinkedIn <ArrowUpRight size={18} />
-          </a>
+          <h2>Let’s work together</h2>
+          <p>
+            I’m looking for internships in backend engineering and applied AI.
+          </p>
+          <div className="actions">
+            <a className="button" href={"mailto:" + email}>
+              <Mail size={16} />
+              {email}
+            </a>
+            <button
+              className="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(email);
+                  copy("Copied");
+                } catch {
+                  copy("Select the address to copy");
+                }
+              }}
+              aria-live="polite"
+            >
+              {copied || "Copy email"}
+            </button>
+            <a className="button primary" href={p.linkedin}>
+              Connect on LinkedIn <ArrowUpRight size={18} />
+            </a>
+          </div>
           <Social />
+          <footer>
+            © {new Date().getFullYear()} Vishal Yadav
+            <a href="#home">Back to top ↑</a>
+          </footer>
         </section>
       </main>
     </div>

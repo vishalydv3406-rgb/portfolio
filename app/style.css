@@ -1,7 +1,6 @@
 @import "tailwindcss" source(none);
 @source "./**/*.tsx";
-:root,
-.shell {
+:root {
   --fg: #f7f7fa;
   --muted: #afb0c0;
   --line: #292934;
@@ -511,33 +510,6 @@ dialog input {
   width: min(100%, 395px);
   justify-self: end;
 }
-.blueprint {
-  background: linear-gradient(130deg, #25233e, #4d4485);
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin: -20px -20px 22px;
-  aspect-ratio: 1.86;
-  padding: 8%;
-  font:
-    13px "IBM Plex Mono",
-    monospace;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.blueprint b {
-  font-size: clamp(21px, 2.35vw, 32px);
-  margin-top: 18px;
-  letter-spacing: -1px;
-}
-.bp2,
-.bp6 {
-  background: linear-gradient(130deg, #112b31, #20665f);
-}
-.bp5 {
-  background: linear-gradient(130deg, #332031, #774562);
-}
 .cards article {
   display: flex;
   flex-direction: column;
@@ -648,3 +620,4 @@ dialog input {
     padding-inline: 12px;
   }
 }
+
