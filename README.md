@@ -18,4 +18,6 @@ Run `npm test`, `npm run lint` and `npm run build`. Start the production build w
 
 ## Deployment
 
+Push to `main` to trigger a production build on Vercel. After the build succeeds, Vercel serves the new version at [vishal-yadav-3406.vercel.app](https://vishal-yadav-3406.vercel.app). Check the deployment's commit SHA against `git rev-parse HEAD` when verifying a release.
+
 Uses the Vercel Next.js preset. The canonical origin comes from SITE_URL or VERCEL_PROJECT_PRODUCTION_URL. Verify the public PDF and metadata after publishing.
