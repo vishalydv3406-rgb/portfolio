@@ -52,7 +52,7 @@ try {
       });
   }
   await p.setViewportSize({ width: 1366, height: 900 });
-  for (const theme of ["dark", "light"]) {
+  for (const theme of ["dark", "light", "oled"]) {
     await p.waitForTimeout(500);
     const scan = await new AxeBuilder({ page: p })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -67,8 +67,8 @@ try {
     await p.getByLabel("Toggle theme", { exact: true }).click();
   }
   await p.keyboard.press("Control+k");
-  await p.locator("dialog input").fill("Coding");
-  await p.locator("dialog a").click();
+  await p.locator("dialog[open] input").fill("Coding");
+  await p.locator("dialog[open] a").click();
   await p.getByRole("button", { name: "PyTorch", exact: true }).click();
   await p
     .locator("#skills .result")
@@ -96,6 +96,13 @@ try {
     ]);
   }
   console.log(results);
+  if (
+    results.errors.length ||
+    results.axe.some(([, errors]) => errors.length) ||
+    results.widths.some(([w, s]) => s > w) ||
+    results.projects.some(([, ok]) => ok !== "true")
+  )
+    process.exitCode = 1;
   await writeFile("reports/browser.json", JSON.stringify(results, null, 2));
 } finally {
   await b.close();

@@ -18,12 +18,18 @@ import Link from "next/link";
 import p from "../data/profile.json";
 import { work } from "./work";
 import Coding from "./Coding";
+import Ask from "./Ask";
+import { Timeline } from "./History";
+import { Status } from "./Status";
+import { notes } from "./notes";
+import { Resume } from "./Extras";
 import Knot from "./Knot";
 const nav = [
   "Home",
   "Projects",
   "Coding",
   "Skills",
+  "Journal",
   "About",
   "Education",
   "Contact",
@@ -113,6 +119,7 @@ const groups: Record<string, string[]> = {
 const skills = [...new Set(work.flatMap((x) => [...x.stack, ...x.ai]))];
 const email = "vishalydv3406@gmail.com";
 export default function Page() {
+  const [preview, showPreview] = useState("");
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const visible = ordered.filter((x) => matches(x, filter));
   const [current, select] = useState("home"),
@@ -235,6 +242,7 @@ export default function Page() {
         {Object.entries({
           ...Object.fromEntries(nav.map((x) => [x, "#" + x.toLowerCase()])),
           ...links,
+          "Recruiter mode": "/recruiter",
           ...Object.fromEntries(
             work.map((x) => [x.title, "/projects/" + x.repo]),
           ),
@@ -303,6 +311,12 @@ export default function Page() {
                   Download resume
                 </a>
               </div>
+              <div className="actions">
+                <Link className="recruit" href="/recruiter">
+                  Recruiter mode ↗
+                </Link>
+                <Ask />
+              </div>
               <Social />
             </div>
             <Knot />
@@ -342,9 +356,28 @@ export default function Page() {
                     tabIndex={-1}
                     aria-hidden="true"
                     className="visual"
+                    onPointerEnter={(e) => {
+                      if (
+                        e.pointerType === "mouse" &&
+                        matchMedia("(prefers-reduced-motion:no-preference)")
+                          .matches
+                      )
+                        showPreview(x.repo);
+                    }}
+                    onPointerLeave={() => showPreview("")}
                     href={"/projects/" + x.repo}
                   >
                     <Preview project={x} />
+                    {preview === x.repo && (
+                      <video
+                        muted
+                        autoPlay
+                        playsInline
+                        src={"/demos/" + x.repo + ".mp4"}
+                        onEnded={() => showPreview("")}
+                        onError={() => showPreview("")}
+                      />
+                    )}
                   </Link>
                   <div className="copy">
                     {i < 3 && (
@@ -359,6 +392,12 @@ export default function Page() {
                     </Link>
                     <p>{x.summary}</p>
                     <p className="decision">{highlights[x.repo]}</p>
+                    <Link
+                      href={"/projects/" + x.repo + "#playground"}
+                      className="play"
+                    >
+                      ▷ Try playground
+                    </Link>
                     <details className="quick">
                       <summary>Engineering notes</summary>
                       <p>{x.result}</p>
@@ -383,6 +422,9 @@ export default function Page() {
             })}
           </div>
         </section>
+        <div className="wrap">
+          <Status />
+        </div>
         <Coding />
         <section className="wrap blocky" id="skills">
           <h2>Technical skills</h2>
@@ -436,6 +478,17 @@ export default function Page() {
             </div>
           </div>
         </section>
+        <section className="wrap blocky" id="journal">
+          <h2>Engineering journal</h2>
+          <div className="journal">
+            {notes.map((n) => (
+              <Link key={n.slug} href={"/journal/" + n.slug}>
+                <small>{n.topic}</small>
+                <strong>{n.title} ↗</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
         <div className="wrap bio blocky">
           <section id="about">
             <h2>About me</h2>
@@ -457,7 +510,11 @@ export default function Page() {
             <p>July 2024 – {p.graduation} (expected)</p>
           </section>
         </div>
+        <div className="wrap">
+          <Timeline />
+        </div>
         <section className="wrap blocky" id="contact">
+          <Resume />
           <h2>Let’s work together</h2>
           <p>
             I’m looking for internships in backend engineering and applied AI.
@@ -486,12 +543,27 @@ export default function Page() {
             </a>
           </div>
           <Social />
+          <details className="privacy">
+            <summary>Page analytics</summary>
+            <p>
+              Production page views help me see which projects people read. The
+              page counter records only the page path in hosting logs. It skips
+              Do Not Track and Global Privacy Control requests. Questions and
+              playground input stay in your browser.
+            </p>
+          </details>
           <footer>
             © {new Date().getFullYear()} Vishal Yadav
             <a href="#home">Back to top ↑</a>
           </footer>
         </section>
       </main>
+      <div className="dock" role="navigation" aria-label="Quick links">
+        <a href="#projects">Projects</a>
+        <a href="#journal">Journal</a>
+        <a href="/recruiter">Recruiter</a>
+        <a href="#contact">Contact</a>
+      </div>
     </div>
   );
 }

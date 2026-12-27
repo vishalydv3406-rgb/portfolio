@@ -1,6 +1,12 @@
+import { notes } from "./notes";
 import p from "../data/profile.json";
 export default function sitemap() {
-  return ["", ...p.projects.map((x) => "/projects/" + x.repo)].map((path) => ({
+  return [
+    "",
+    "/recruiter",
+    ...notes.map((n) => "/journal/" + n.slug),
+    ...p.projects.map((x) => "/projects/" + x.repo),
+  ].map((path) => ({
     url:
       (process.env.SITE_URL ||
         "https://" +
