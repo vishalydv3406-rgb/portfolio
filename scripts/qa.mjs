@@ -1,7 +1,11 @@
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import { writeFile } from "node:fs/promises";
-const b = await chromium.launch({ channel: "chrome" }),
+const b = await chromium.launch(
+    process.env.CHROME_PATH
+      ? { executablePath: process.env.CHROME_PATH }
+      : { channel: "chrome" },
+  ),
   context = await b.newContext(),
   p = await context.newPage(),
   origin = process.env.PORTFOLIO_URL || "http://127.0.0.1:3291";
@@ -32,7 +36,7 @@ try {
   await check();
   await p.getByRole("button", { name: "Activity" }).click();
   await p.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  for (const width of [1440, 1366, 1024, 768, 390, 375, 320, 1920]) {
+  for (const width of [1440, 1366, 1280, 1024, 768, 430, 390, 375, 320, 1920]) {
     await p.setViewportSize({ width, height: 900 });
     await p.waitForTimeout(180);
     results.widths.push([
