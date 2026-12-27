@@ -1,0 +1,255 @@
+{
+  "name": "Vishal Yadav",
+  "school": "Vellore Institute of Technology, Chennai",
+  "degree": "B.Tech in Computer Science and Engineering",
+  "graduation": "July 2028",
+  "github": "https://github.com/vishalydv3406-rgb",
+  "linkedin": "https://www.linkedin.com/in/vishal-yadav-801b15313/",
+  "leetcode": "https://leetcode.com/u/vishalydv3406/",
+  "projects": [
+    {
+      "title": "Text to Learn",
+      "repo": "text-to-learn",
+      "stack": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Gemini",
+        "Auth0"
+      ],
+      "bullets": [
+        "Built a retrieval-augmented generation (RAG) tutor that combines BM25 keyword search and Gemini embeddings to retrieve up to four course passages per question.",
+        "Added a keyword search fallback for embedding failures and a review step that checks generated answers against the cited passages.",
+        "Applied Bayesian knowledge tracing to estimate lesson mastery from first attempts, excluding retries so repeated answers do not inflate progress."
+      ],
+      "ai": [
+        "RAG",
+        "Text embeddings",
+        "BM25",
+        "Hybrid search",
+        "Bayesian knowledge tracing"
+      ]
+    },
+    {
+      "title": "Vishal Rangmanch",
+      "repo": "movie-rec",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "SQL",
+        "Dynamic programming"
+      ],
+      "bullets": [
+        "Extended an open-source movie recommender into a searchable archive of 45,421 films with personalized rankings and group recommendations.",
+        "Evaluated four ranking methods on held-out MovieLens data for 590 users. Hybrid ranking achieved 0.119 NDCG@10 versus 0.059 for the popularity baseline.",
+        "Implemented a dynamic programming planner behind a FastAPI endpoint to select up to six films within a time budget that includes intermissions."
+      ],
+      "ai": [
+        "Recommendation systems",
+        "TF-IDF",
+        "Collaborative filtering",
+        "Model evaluation"
+      ]
+    },
+    {
+      "title": "Stock Market Analyzer",
+      "repo": "vishal-stock-market-analyzer",
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "Streamlit",
+        "NumPy"
+      ],
+      "bullets": [
+        "Compared 18 forecasting methods across 99 combinations of stock, lookback window and forecast horizon for 11 US and Indian equities.",
+        "Separated model fitting, weighting, calibration and testing chronologically, leaving five observations between stages to limit data leakage.",
+        "Used 2,000 block bootstrap samples per comparison to quantify uncertainty. The full ensemble beat a zero-return baseline in only 7 of 99 settings at the 95% interval level."
+      ],
+      "ai": [
+        "Time series forecasting",
+        "PyTorch",
+        "XGBoost",
+        "Model evaluation",
+        "LSTM"
+      ]
+    },
+    {
+      "title": "HireAI",
+      "repo": "java-hireai-portal",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "JUnit",
+        "Docker"
+      ],
+      "bullets": [
+        "Built a React and TypeScript job portal backed by a Java Spring Boot API with distinct permissions for candidates, recruiters and administrators.",
+        "Prevented duplicate applications with a unique PostgreSQL index on job and candidate IDs. Checked job status and resume ownership in the same transaction.",
+        "Tested valid and invalid application status changes with JUnit and used Spring Data JPA to filter jobs by location, salary, experience and work mode."
+      ],
+      "summary": "A hiring portal with separate workflows for recruiters, candidates and administrators.",
+      "image": "",
+      "problem": "Two applications can arrive before either request sees the other.",
+      "steps": [
+        [
+          "React",
+          "Candidates select a job and resume."
+        ],
+        [
+          "Spring Boot",
+          "The service checks the job status and resume ownership in a transaction."
+        ],
+        [
+          "PostgreSQL",
+          "A unique index prevents duplicate job and candidate pairs."
+        ]
+      ],
+      "result": "JUnit tests cover valid and invalid state transitions.",
+      "next": "Test simultaneous submissions for the same position."
+    },
+    {
+      "title": "ScholarMind",
+      "repo": "scholarmind-research-assistant",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "BM25"
+      ],
+      "summary": "A research workspace that links answers to specific passages in academic papers.",
+      "bullets": [
+        "Built a paper comparison workflow that keeps evidence separate for each document.",
+        "Combined lexical and optional dense retrieval with reciprocal rank fusion.",
+        "Measured retrieval quality with recall and reciprocal rank against labeled passage IDs."
+      ],
+      "image": "",
+      "problem": "Comparing research papers requires tracing claims back to individual pages.",
+      "steps": [
+        [
+          "PDF input",
+          "Store paper and page references for each excerpt."
+        ],
+        [
+          "Search",
+          "Rank passages across the selected collection."
+        ],
+        [
+          "Answer",
+          "Show supporting quotes or flag missing evidence."
+        ]
+      ],
+      "result": "Local lexical ranking took a median of 22.2 ms across 21 trials with 500 synthetic passages. This measures ranking alone.",
+      "next": "Evaluate retrieval on a larger labeled collection.",
+      "ai": [
+        "BM25",
+        "Hybrid search",
+        "Reciprocal rank fusion"
+      ]
+    },
+    {
+      "title": "Packet Inspector",
+      "repo": "vishal-packet-inspector",
+      "stack": [
+        "C++",
+        "CMake",
+        "PCAP"
+      ],
+      "summary": "A C++ command-line reader for inspecting saved network captures.",
+      "bullets": [
+        "Separated PCAP input and packet decoding into distinct C++17 modules.",
+        "Added a packet limit and a summary of records read and parse errors."
+      ],
+      "image": "",
+      "problem": "Binary records need to be decoded before individual packets can be inspected.",
+      "steps": [
+        [
+          "File input",
+          "Read one saved record at a time."
+        ],
+        [
+          "Decoder",
+          "Parse the raw packet with the C++ parser."
+        ],
+        [
+          "Summary",
+          "Report total records and parse errors."
+        ]
+      ],
+      "result": "The default CMake target builds the offline reader, parser and command-line entry point.",
+      "next": "Add expected-output tests for the sample capture."
+    },
+    {
+      "title": "Cipherlane",
+      "repo": "cipherlane",
+      "stack": [
+        "JavaScript",
+        "WebSockets",
+        "Node.js"
+      ],
+      "summary": "A browser learning project with interactive labs and a two-device chat demo.",
+      "bullets": [
+        "Built a browser learning interface with a separate chat experience.",
+        "Added session-specific rooms and message receipts."
+      ],
+      "live": "https://vishalydv3406-rgb.github.io/cipherlane/",
+      "image": "",
+      "problem": "Sending a message and receiving a delivery acknowledgment are different events.",
+      "steps": [
+        [
+          "Invite",
+          "A link connects two browser sessions."
+        ],
+        [
+          "Transport",
+          "The hosted example uses a public MQTT test broker over WebSockets."
+        ],
+        [
+          "Receipt",
+          "The receiving browser acknowledges delivery."
+        ]
+      ],
+      "result": "Reloading ends the session. Use fictional data in the public demo.",
+      "next": "Test delayed receipts across browsers."
+    },
+    {
+      "title": "InkFlow",
+      "repo": "inkflow-whiteboard",
+      "stack": [
+        "React",
+        "Redux",
+        "Socket.IO",
+        "MongoDB"
+      ],
+      "summary": "A UI and routing update to an existing collaborative whiteboard.",
+      "bullets": [
+        "Updated branding, interface elements and client routes on top of Veet Moradiya's whiteboard project."
+      ],
+      "image": "",
+      "problem": "The whiteboard needed consistent branding and navigation across screens.",
+      "steps": [
+        [
+          "Routes",
+          "The React client opens the selected board."
+        ],
+        [
+          "Board state",
+          "The existing application loads stored elements."
+        ],
+        [
+          "Updates",
+          "The original Socket.IO service sends drawing changes to the room."
+        ]
+      ],
+      "result": "My contribution focused on the interface. The original project supplied the drawing and collaboration features.",
+      "next": "Test board links and browser navigation."
+    }
+  ],
+  "portfolio": "https://vishal-yadav-3406.vercel.app"
+}

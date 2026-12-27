@@ -1,0 +1,500 @@
+{
+  "leetcode": {
+    "username": "vishalydv3406",
+    "solved": 420,
+    "easy": 149,
+    "medium": 221,
+    "hard": 50,
+    "contests": [
+      {
+        "problemsSolved": 1,
+        "totalProblems": 4,
+        "contest": {
+          "title": "Biweekly Contest 174",
+          "startTime": 1768660200
+        }
+      },
+      {
+        "problemsSolved": 2,
+        "totalProblems": 4,
+        "contest": {
+          "title": "Biweekly Contest 176",
+          "startTime": 1771079400
+        }
+      },
+      {
+        "problemsSolved": 1,
+        "totalProblems": 4,
+        "contest": {
+          "title": "Weekly Contest 489",
+          "startTime": 1771122600
+        }
+      },
+      {
+        "problemsSolved": 1,
+        "totalProblems": 4,
+        "contest": {
+          "title": "Weekly Contest 492",
+          "startTime": 1772937000
+        }
+      },
+      {
+        "problemsSolved": 2,
+        "totalProblems": 4,
+        "contest": {
+          "title": "Weekly Contest 510",
+          "startTime": 1783823400
+        }
+      },
+      {
+        "problemsSolved": 2,
+        "totalProblems": 4,
+        "contest": {
+          "title": "Biweekly Contest 191",
+          "startTime": 1789223400
+        }
+      },
+      {
+        "problemsSolved": 2,
+        "totalProblems": 4,
+        "contest": {
+          "title": "Biweekly Contest 194",
+          "startTime": 1792852200
+        }
+      }
+    ],
+    "activeDays": 167,
+    "streak": 31,
+    "calendar": {
+      "1768003200": 1,
+      "1768089600": 7,
+      "1768608000": 3,
+      "1770508800": 1,
+      "1771027200": 5,
+      "1771113600": 4,
+      "1771372800": 5,
+      "1771459200": 1,
+      "1771718400": 8,
+      "1771804800": 1,
+      "1771891200": 1,
+      "1771977600": 1,
+      "1772064000": 1,
+      "1772150400": 4,
+      "1772236800": 5,
+      "1772841600": 7,
+      "1772928000": 8,
+      "1773273600": 3,
+      "1773964800": 6,
+      "1774224000": 5,
+      "1774915200": 1,
+      "1775088000": 1,
+      "1777593600": 2,
+      "1778544000": 3,
+      "1778716800": 1,
+      "1778803200": 1,
+      "1778889600": 2,
+      "1778976000": 3,
+      "1779148800": 1,
+      "1779235200": 4,
+      "1779494400": 1,
+      "1779753600": 1,
+      "1779840000": 1,
+      "1780012800": 1,
+      "1780185600": 8,
+      "1780272000": 3,
+      "1780358400": 1,
+      "1780704000": 4,
+      "1780790400": 8,
+      "1781308800": 2,
+      "1781481600": 9,
+      "1781568000": 5,
+      "1781740800": 17,
+      "1781827200": 6,
+      "1781913600": 2,
+      "1782345600": 3,
+      "1782432000": 11,
+      "1782518400": 9,
+      "1782691200": 2,
+      "1782777600": 11,
+      "1782864000": 13,
+      "1782950400": 5,
+      "1783036800": 6,
+      "1783209600": 10,
+      "1783296000": 4,
+      "1783382400": 1,
+      "1783468800": 8,
+      "1783555200": 2,
+      "1783641600": 19,
+      "1783728000": 6,
+      "1783814400": 14,
+      "1783900800": 4,
+      "1783987200": 1,
+      "1784073600": 3,
+      "1784160000": 2,
+      "1784246400": 1,
+      "1784332800": 3,
+      "1784419200": 2,
+      "1784505600": 9,
+      "1784592000": 2,
+      "1784678400": 2,
+      "1784764800": 4,
+      "1784851200": 11,
+      "1784937600": 5,
+      "1785024000": 2,
+      "1785110400": 2,
+      "1785196800": 2,
+      "1785283200": 8,
+      "1785369600": 2,
+      "1785456000": 5,
+      "1785542400": 14,
+      "1785628800": 1,
+      "1785715200": 5,
+      "1785801600": 2,
+      "1786320000": 1,
+      "1786406400": 2,
+      "1786924800": 4,
+      "1787011200": 6,
+      "1787097600": 27,
+      "1787184000": 3,
+      "1787270400": 2,
+      "1787616000": 10,
+      "1787702400": 1,
+      "1787788800": 6,
+      "1787875200": 1,
+      "1787961600": 8,
+      "1788134400": 1,
+      "1788220800": 16,
+      "1788307200": 7,
+      "1788393600": 6,
+      "1788480000": 1,
+      "1788566400": 2,
+      "1788652800": 4,
+      "1788739200": 8,
+      "1788825600": 4,
+      "1788912000": 11,
+      "1788998400": 1,
+      "1789084800": 6,
+      "1789171200": 2,
+      "1789257600": 1,
+      "1789344000": 6,
+      "1789430400": 2,
+      "1789516800": 2,
+      "1789603200": 4,
+      "1789689600": 3,
+      "1789776000": 2,
+      "1789862400": 4,
+      "1789948800": 3,
+      "1790035200": 1,
+      "1790121600": 4,
+      "1790208000": 1,
+      "1790812800": 1,
+      "1790899200": 3,
+      "1790985600": 3,
+      "1791072000": 4,
+      "1791158400": 1,
+      "1792022400": 1,
+      "1792108800": 4,
+      "1792195200": 2,
+      "1792281600": 4,
+      "1792368000": 14,
+      "1792454400": 3,
+      "1792540800": 10,
+      "1792627200": 1,
+      "1792800000": 5,
+      "1792886400": 2,
+      "1792972800": 7,
+      "1793059200": 4,
+      "1793145600": 1,
+      "1793491200": 6,
+      "1793577600": 1,
+      "1793664000": 2,
+      "1793750400": 9,
+      "1793836800": 6,
+      "1794009600": 5,
+      "1794096000": 1,
+      "1794528000": 2,
+      "1794614400": 2,
+      "1794700800": 1,
+      "1795564800": 2,
+      "1796083200": 4,
+      "1796169600": 2,
+      "1796342400": 7,
+      "1796428800": 10,
+      "1796515200": 5,
+      "1796601600": 3,
+      "1796688000": 11,
+      "1796774400": 9,
+      "1796860800": 1,
+      "1797033600": 8,
+      "1797120000": 9,
+      "1797206400": 4,
+      "1797811200": 3,
+      "1797984000": 3,
+      "1798156800": 6,
+      "1798243200": 5,
+      "1798329600": 3
+    },
+    "topics": [
+      {
+        "tagName": "Array",
+        "problemsSolved": 249
+      },
+      {
+        "tagName": "Math",
+        "problemsSolved": 80
+      },
+      {
+        "tagName": "String",
+        "problemsSolved": 80
+      },
+      {
+        "tagName": "Dynamic Programming",
+        "problemsSolved": 78
+      },
+      {
+        "tagName": "Hash Table",
+        "problemsSolved": 64
+      },
+      {
+        "tagName": "Matrix",
+        "problemsSolved": 54
+      },
+      {
+        "tagName": "Breadth-First Search",
+        "problemsSolved": 51
+      },
+      {
+        "tagName": "Sorting",
+        "problemsSolved": 51
+      },
+      {
+        "tagName": "Binary Search",
+        "problemsSolved": 48
+      },
+      {
+        "tagName": "Depth-First Search",
+        "problemsSolved": 39
+      },
+      {
+        "tagName": "Bit Manipulation",
+        "problemsSolved": 33
+      },
+      {
+        "tagName": "Two Pointers",
+        "problemsSolved": 33
+      },
+      {
+        "tagName": "Graph Theory",
+        "problemsSolved": 27
+      },
+      {
+        "tagName": "Simulation",
+        "problemsSolved": 23
+      },
+      {
+        "tagName": "Backtracking",
+        "problemsSolved": 22
+      },
+      {
+        "tagName": "Sliding Window",
+        "problemsSolved": 22
+      },
+      {
+        "tagName": "Greedy",
+        "problemsSolved": 18
+      },
+      {
+        "tagName": "Union-Find",
+        "problemsSolved": 17
+      },
+      {
+        "tagName": "Stack",
+        "problemsSolved": 16
+      },
+      {
+        "tagName": "Tree",
+        "problemsSolved": 13
+      },
+      {
+        "tagName": "Divide and Conquer",
+        "problemsSolved": 12
+      },
+      {
+        "tagName": "Topological Sort",
+        "problemsSolved": 9
+      },
+      {
+        "tagName": "Shortest Path",
+        "problemsSolved": 9
+      },
+      {
+        "tagName": "Binary Tree",
+        "problemsSolved": 9
+      },
+      {
+        "tagName": "Monotonic Stack",
+        "problemsSolved": 8
+      },
+      {
+        "tagName": "Recursion",
+        "problemsSolved": 8
+      },
+      {
+        "tagName": "Enumeration",
+        "problemsSolved": 8
+      },
+      {
+        "tagName": "Segment Tree",
+        "problemsSolved": 5
+      },
+      {
+        "tagName": "Design",
+        "problemsSolved": 5
+      },
+      {
+        "tagName": "Binary Indexed Tree",
+        "problemsSolved": 4
+      },
+      {
+        "tagName": "Quickselect",
+        "problemsSolved": 3
+      },
+      {
+        "tagName": "Trie",
+        "problemsSolved": 3
+      },
+      {
+        "tagName": "Ordered Set",
+        "problemsSolved": 2
+      },
+      {
+        "tagName": "Queue",
+        "problemsSolved": 2
+      },
+      {
+        "tagName": "Data Stream",
+        "problemsSolved": 1
+      },
+      {
+        "tagName": "Game Theory",
+        "problemsSolved": 1
+      },
+      {
+        "tagName": "Rolling Hash",
+        "problemsSolved": 1
+      },
+      {
+        "tagName": "Monotonic Queue",
+        "problemsSolved": 1
+      }
+    ],
+    "badges": [
+      "Annual Badge",
+      "Annual Badge"
+    ],
+    "updated": "2026-12-27T03:46:10.258Z"
+  },
+  "github": {
+    "login": "vishalydv3406-rgb",
+    "repos": 16,
+    "repositories": [
+      {
+        "name": "cipherlane",
+        "stars": 0,
+        "language": "JavaScript",
+        "pushed": "2026-12-16T05:34:48Z"
+      },
+      {
+        "name": "Dbms_project",
+        "stars": 0,
+        "language": "JavaScript",
+        "pushed": "2026-08-24T18:14:38Z"
+      },
+      {
+        "name": "dbms_project_",
+        "stars": 0,
+        "language": null,
+        "pushed": "2026-08-24T18:11:21Z"
+      },
+      {
+        "name": "E-magazine",
+        "stars": 0,
+        "language": "TypeScript",
+        "pushed": "2026-04-01T11:57:54Z"
+      },
+      {
+        "name": "e-magazine29",
+        "stars": 0,
+        "language": "TypeScript",
+        "pushed": "2026-04-05T12:33:27Z"
+      },
+      {
+        "name": "emag-frontend",
+        "stars": 0,
+        "language": "TypeScript",
+        "pushed": "2026-04-01T08:43:21Z"
+      },
+      {
+        "name": "inkflow-whiteboard",
+        "stars": 0,
+        "language": "JavaScript",
+        "pushed": "2026-08-07T16:05:29Z"
+      },
+      {
+        "name": "insurance_cost_predictor",
+        "stars": 0,
+        "language": "Python",
+        "pushed": "2026-04-07T13:53:16Z"
+      },
+      {
+        "name": "insurance_predictor",
+        "stars": 0,
+        "language": null,
+        "pushed": "2026-04-06T12:00:19Z"
+      },
+      {
+        "name": "java-hireai-portal",
+        "stars": 0,
+        "language": "Java",
+        "pushed": "2026-10-15T18:57:34Z"
+      },
+      {
+        "name": "med-decision-ai",
+        "stars": 0,
+        "language": "TypeScript",
+        "pushed": "2025-09-18T19:39:56Z"
+      },
+      {
+        "name": "movie-rec",
+        "stars": 0,
+        "language": "Python",
+        "pushed": "2026-12-13T06:10:24Z"
+      },
+      {
+        "name": "scholarmind-research-assistant",
+        "stars": 0,
+        "language": "Python",
+        "pushed": "2026-11-30T17:03:05Z"
+      },
+      {
+        "name": "text-to-learn",
+        "stars": 0,
+        "language": "JavaScript",
+        "pushed": "2026-12-23T11:50:15Z"
+      },
+      {
+        "name": "vishal-packet-inspector",
+        "stars": 0,
+        "language": "C++",
+        "pushed": "2026-08-07T15:38:22Z"
+      },
+      {
+        "name": "vishal-stock-market-analyzer",
+        "stars": 0,
+        "language": "Python",
+        "pushed": "2026-12-21T13:52:10Z"
+      }
+    ],
+    "updated": "2026-12-27T03:46:10.804Z"
+  }
+}

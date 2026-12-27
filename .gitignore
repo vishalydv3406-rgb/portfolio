@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.audit/
+private.json
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+.vercel/
+__pycache__/
+resumes/
+*.zip
+reports/
+next-env.d.ts
+scripts/resume*

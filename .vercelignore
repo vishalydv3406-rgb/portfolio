@@ -1,0 +1,8 @@
+.audit
+private.json
+resumes
+reports
+*.zip
+*.log
+scripts/resume*
+.env*

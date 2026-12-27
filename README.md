@@ -1,0 +1,21 @@
+# Vishal Yadav | Software engineering portfolio
+
+[Live portfolio](https://vishal-yadav-3406.vercel.app) · [Public résumé](https://vishal-yadav-3406.vercel.app/resume.pdf)
+
+Explore eight projects by specialty, open engineering notes on each card, or follow a skill to its case studies. Each architecture diagram has selectable stages. Press Ctrl+K or Cmd+K for navigation.
+
+## Local setup
+
+Use Node 24 and npm. Run `npm ci` and `npm run dev`, then open http://localhost:3000.
+
+## Content
+
+Edit data/profile.json for project evidence. Keep the first three entries aligned with app/work.ts and app/Knot.tsx. Replace public/resume.pdf only with the public version. The build runs scripts/sync.mjs to refresh public GitHub and LeetCode activity with a 12-hour cache and offline fallback.
+
+## Checks
+
+Run `npm test`, `npm run lint` and `npm run build`. Start the production build with `npm start -- -H 127.0.0.1 -p 3291`. Create reports/ and run `node scripts/qa.mjs` with Chrome installed. This checks project filters, skills, keyboard navigation, résumé downloads, accessibility and case studies at multiple screen widths. It also refreshes public/og.png.
+
+## Deployment
+
+Uses the Vercel Next.js preset. The canonical origin comes from SITE_URL or VERCEL_PROJECT_PRODUCTION_URL. Verify the public PDF and metadata after publishing.
