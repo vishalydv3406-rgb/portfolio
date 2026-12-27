@@ -1,31 +1,89 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import snapshot from "../data/stats.json";
-const lc = snapshot.leetcode;
+
 import profile from "../data/profile.json";
 import "./coding.css";
 
-const end = Date.parse(lc.updated.slice(0, 10)) / 1000;
-const calendar: Record<string, number> = lc.calendar;
-const dayLabel = (unix: number) =>
-  new Date(unix * 1000).toISOString().slice(0, 10);
-const days = Array.from({ length: 182 }, (_, i) => {
-  const t = end - (181 - i) * 86400;
-  return { date: dayLabel(t), count: calendar[t] ?? 0 };
-});
-const tabs = ["Activity", "Topics", "Contests"];
-const levels = [
-  ["Easy", lc.easy],
-  ["Medium", lc.medium],
-  ["Hard", lc.hard],
-] as const;
-
+const gh = snapshot.github;
+const initial = {
+  leetcode: snapshot.leetcode,
+  github: {
+    repos: gh.repos,
+    updated: gh.updated,
+    stars: gh.repositories.reduce((a, r) => a + r.stars, 0),
+    languages: new Set(gh.repositories.map((r) => r.language).filter(Boolean))
+      .size,
+  },
+};
+function updated(iso: string) {
+  // Fixed UTC+05:30 keeps server and browser text identical.
+  return new Date(Date.parse(iso)+19800000).toISOString().slice(0,16).replace("T"," ")+" IST";
+}
 export default function Coding() {
+  const [stats, setStats] = useState(initial);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function read() {
+      try {
+        const response = await fetch("/api/stats", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (
+          data.leetcode?.username === initial.leetcode.username &&
+          data.github?.updated
+        )
+          setStats(data);
+      } catch {
+        /* Keep the build snapshot while offline. */
+      }
+    }
+    void read();
+    const timer = setInterval(read, 3600000);
+    return () => {
+      clearInterval(timer);
+      controller.abort();
+    };
+  }, []);
+  return (
+    <Dashboard
+      key={stats.leetcode.updated}
+      lc={stats.leetcode}
+      github={stats.github}
+    />
+  );
+}
+function Dashboard({
+  lc,
+  github,
+}: {
+  lc: typeof initial.leetcode;
+  github: typeof initial.github;
+}) {
+  const end = Date.parse(lc.updated.slice(0, 10)) / 1000;
+  const calendar: Record<string, number> = lc.calendar;
+  const dayLabel = (unix: number) =>
+    new Date(unix * 1000).toISOString().slice(0, 10);
+  const days = Array.from({ length: 182 }, (_, i) => {
+    const t = end - (181 - i) * 86400;
+    return { date: dayLabel(t), count: calendar[t] ?? 0 };
+  });
+  const tabs = ["Activity", "Topics", "Contests"];
+  const levels = [
+    ["Easy", lc.easy],
+    ["Medium", lc.medium],
+    ["Hard", lc.hard],
+  ] as const;
+
   const [view, setView] = useState(0);
-  const [day, setDay] = useState(days[days.length - 1]);
+  const [index, setIndex] = useState(181);
+  const day = days[index];
   return (
     <section id="coding" className="wrap">
       <div className="cp-title">
@@ -80,8 +138,8 @@ export default function Coding() {
                   <span
                     key={d.date}
                     title={d.date + " · " + d.count}
-                    onMouseEnter={() => setDay(d)}
-                    onClick={() => setDay(d)}
+                    onMouseEnter={() => setIndex(days.indexOf(d))}
+                    onClick={() => setIndex(days.indexOf(d))}
                     style={{
                       background: d.count ? "var(--accent)" : "var(--line)",
                       opacity: d.count ? Math.min(1, 0.26 + d.count * 0.08) : 1,
@@ -96,9 +154,9 @@ export default function Coding() {
                   aria-label="Submission date"
                   min={0}
                   max={days.length - 1}
-                  value={days.indexOf(day)}
+                  value={index}
                   aria-valuetext={day.date + ", " + day.count + " submissions"}
-                  onChange={(e) => setDay(days[Number(e.target.value)])}
+                  onChange={(e) => setIndex(Number(e.target.value))}
                 />
                 <output>
                   {day.date} · {day.count} submission
@@ -151,7 +209,25 @@ export default function Coding() {
       </div>
       <small>
         LeetCode data updated{" "}
-        <time dateTime={lc.updated}>{lc.updated.slice(0, 10)}</time>
+        <time dateTime={lc.updated}>{updated(lc.updated)}</time>
+      </small>
+      <div className="cp-card gh-stats">
+        <a href={profile.github}>
+          GitHub <ArrowUpRight size={16} aria-hidden />
+        </a>
+        <div>
+          <strong>{github.repos}</strong> public repositories
+        </div>
+        <div>
+          <strong>{github.stars}</strong> stars
+        </div>
+        <div>
+          <strong>{github.languages}</strong> primary languages
+        </div>
+      </div>
+      <small>
+        GitHub data updated{" "}
+        <time dateTime={github.updated}>{updated(github.updated)}</time>
       </small>
     </section>
   );

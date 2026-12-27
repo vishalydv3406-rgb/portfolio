@@ -178,3 +178,33 @@
     font-size: 13px;
   }
 }
+
+.gh-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  justify-content: space-between;
+  margin: 24px 0 12px;
+}
+.gh-stats a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+}
+.gh-stats div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+.gh-stats div strong {
+  font-size: 26px;
+}
+@media (max-width: 720px) {
+  .gh-stats {
+    display: grid;
+    gap: 14px;
+  }
+}

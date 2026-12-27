@@ -1,9 +1,9 @@
 {
   "leetcode": {
     "username": "vishalydv3406",
-    "solved": 420,
-    "easy": 149,
-    "medium": 221,
+    "solved": 422,
+    "easy": 150,
+    "medium": 222,
     "hard": 50,
     "contests": [
       {
@@ -392,11 +392,11 @@
       "Annual Badge",
       "Annual Badge"
     ],
-    "updated": "2026-12-27T03:46:10.258Z"
+    "updated": "2026-12-27T08:58:08.292Z"
   },
   "github": {
     "login": "vishalydv3406-rgb",
-    "repos": 16,
+    "repos": 17,
     "repositories": [
       {
         "name": "cipherlane",
@@ -471,6 +471,12 @@
         "pushed": "2026-12-13T06:10:24Z"
       },
       {
+        "name": "portfolio",
+        "stars": 0,
+        "language": "TypeScript",
+        "pushed": "2026-12-27T08:54:46Z"
+      },
+      {
         "name": "scholarmind-research-assistant",
         "stars": 0,
         "language": "Python",
@@ -495,6 +501,6 @@
         "pushed": "2026-12-21T13:52:10Z"
       }
     ],
-    "updated": "2026-12-27T03:46:10.804Z"
+    "updated": "2026-12-27T08:58:08.449Z"
   }
 }

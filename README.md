@@ -10,7 +10,13 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev`, then open http://localhost:
 
 ## Content
 
-Edit data/profile.json for project evidence. Keep the first three entries aligned with app/work.ts and app/Knot.tsx. Replace public/resume.pdf only with the public version. The build runs scripts/sync.mjs to refresh public GitHub and LeetCode activity with a 12-hour cache and offline fallback.
+Edit data/profile.json for project evidence. Keep the first three entries aligned with app/work.ts and app/Knot.tsx. Replace public/resume.pdf only with the public version. The build runs scripts/sync.mjs to prepare a fallback snapshot.
+
+## Daily statistics
+
+Vercel Cron calls /api/stats at 01:00 UTC daily in production, even without Git activity or visitors. On Hobby the job may run anywhere in that hour (06:30 to 07:30 IST). Each public source uses its own runtime cache entry. The first request in a new daily window also refreshes stale data if necessary. Requests cannot override the profile or force refreshes. Failed reads retain the prior timestamp, with an hourly retry window. Cache eviction falls back to the build snapshot. Open tabs recheck hourly. The downloadable PDF and curated projects are maintained separately.
+
+Check the two updated fields at https://vishal-yadav-3406.vercel.app/api/stats and compare them to the coding dashboard after a scheduled run.
 
 ## Checks
 
