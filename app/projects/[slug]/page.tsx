@@ -1,3 +1,5 @@
+import Lab from "./Lab";
+import { Gallery, Progress } from "../../Extras";
 import Link from "next/link";
 import { work } from "../../work";
 import { notFound } from "next/navigation";
@@ -24,6 +26,7 @@ export default async function Project({ params }: Props) {
   if (!x) notFound();
   return (
     <main className="wrap detail">
+      <Progress />
       <div className="bar">
         <Link href="/#projects">← Selected projects</Link>
         <ThemeButton />
@@ -46,9 +49,16 @@ export default async function Project({ params }: Props) {
         <a href={p.github + "/" + slug}>GitHub ↗</a>
         {x.live && <a href={x.live}>Live demo ↗</a>}
       </div>
-      <div className="case-visual">
-        <Preview project={x} />
-      </div>
+      <a className="button primary" href="#playground">
+        Try playground ↓
+      </a>
+      {x.image && x.image !== "text" ? (
+        <Gallery slug={slug} />
+      ) : (
+        <div className="case-visual">
+          <Preview project={x} />
+        </div>
+      )}
       <p className="decision">{highlights[slug]}</p>
       <div className="links">
         <a href="#architecture">Architecture</a>
@@ -59,7 +69,20 @@ export default async function Project({ params }: Props) {
       <p>{x.problem}</p>
       <h2 id="architecture">Architecture</h2>
       <p>{Array.from(new Set([...x.stack, ...x.ai])).join(" · ")}</p>
-      <Flow steps={x.steps} />
+      <Flow key={slug} slug={slug} steps={x.steps} />
+      <h2>Playground</h2>
+      <Lab key={slug} slug={slug} />
+      <details className="walkthrough">
+        <summary>Watch the silent playground walkthrough</summary>
+        <video
+          controls
+          playsInline
+          muted
+          preload="none"
+          aria-label={x.title + " sample playground walkthrough"}
+          src={"/demos/" + slug + ".mp4"}
+        />
+      </details>
       <h2 id="implementation">Implementation</h2>
       {x.bullets.map((b) => (
         <p key={b}>{b}</p>

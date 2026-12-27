@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 
+import { Trends } from "./History";
 import snapshot from "../data/stats.json";
 
 import profile from "../data/profile.json";
@@ -10,9 +11,16 @@ import "./coding.css";
 
 const gh = snapshot.github;
 const initial = {
-  leetcode: snapshot.leetcode,
+  leetcode: {
+    ...snapshot.leetcode,
+    recent: [] as { title: string; slug: string; date: string }[],
+  },
   github: {
     repos: gh.repos,
+    breakdown: gh.repositories.reduce<Record<string, number>>((out, r) => {
+      if (r.language) out[r.language] = (out[r.language] ?? 0) + 1;
+      return out;
+    }, {}),
     recent: [...gh.repositories]
       .sort((a, b) => (b.pushed ?? "").localeCompare(a.pushed ?? ""))
       .slice(0, 3),
@@ -261,6 +269,22 @@ function Dashboard({
         LeetCode data updated{" "}
         <time dateTime={lc.updated}>{updated(lc.updated)}</time>
       </small>
+      <Trends calendar={calendar} end={end} />
+      {lc.recent?.length > 0 && (
+        <details className="trends">
+          <summary>Recent accepted submissions</summary>
+          {lc.recent.map((a, i) => (
+            <a
+              className="labrow"
+              key={i}
+              href={"https://leetcode.com/problems/" + a.slug + "/"}
+            >
+              <span>{a.title} ↗</span>
+              <small>{a.date}</small>
+            </a>
+          ))}
+        </details>
+      )}
       <div className="cp-card gh-stats">
         <a href={profile.github}>
           GitHub <ArrowUpRight size={16} aria-hidden />
@@ -278,6 +302,13 @@ function Dashboard({
         </div>
       </div>
       <small>
+        <span className="events">
+          {Object.entries(github.breakdown ?? {}).map(([lang, n]) => (
+            <span key={lang}>
+              {lang} · {n}
+            </span>
+          ))}
+        </span>
         {github.recent?.length > 0 && (
           <span className="recent">
             Recent pushes{" "}

@@ -1,5 +1,8 @@
 import "./style.css";
 import "./showcase.css";
+import "./studio.css";
+import Views from "./Views";
+import Script from "next/script";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import p from "../data/profile.json";
@@ -22,7 +25,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch{}',
+              'try{const theme=localStorage.getItem("theme");if(["light","oled"].includes(theme))document.documentElement.classList.add(theme)}catch{}',
           }}
         />
       </head>
@@ -40,6 +43,11 @@ export default function Root({ children }: { children: React.ReactNode }) {
           }}
         />
         {children}
+        {process.env.VERCEL_ENV === "production" &&
+          process.env.ENABLE_WEB_ANALYTICS !== "true" && <Views />}
+        {process.env.ENABLE_WEB_ANALYTICS === "true" && (
+          <Script src="/_vercel/insights/script.js" strategy="lazyOnload" />
+        )}
       </body>
     </html>
   );
