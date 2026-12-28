@@ -1,0 +1,38 @@
+name: Portfolio checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test && npm run lint && npm run build
+      - name: Browser regression and mobile performance
+        run: |
+          mkdir -p reports
+          export CHROME_PATH="$(which google-chrome)"
+          npm start -- -H 127.0.0.1 -p 3291 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3291/ >/dev/null
+          node scripts/qa.mjs
+          node scripts/interactive.mjs
+          ./node_modules/.bin/lighthouse http://127.0.0.1:3291 --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=reports/lighthouse.json
+          node -e 'const c=require("./reports/lighthouse.json").categories; for(const [k,v] of Object.entries(c)){console.log(k,v.score); if (v.score < (k==="performance" ? .9 : .95))process.exitCode=1}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-reports
+          path: reports/
+          retention-days: 7

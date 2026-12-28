@@ -54,8 +54,12 @@ export default function Header() {
     input = useRef<HTMLInputElement>(null);
   function theme() {
     const el = document.documentElement;
-    const mode = el.dataset.theme === "light" ? "dark" : "light";
+    const mode = el.dataset.theme === "light" ? "oled" : el.dataset.theme === "oled" ? "dark" : "light";
+    // Avoid low-contrast intermediate colors when crossing light and dark palettes.
+    el.classList.add("switching-theme");
     el.dataset.theme = mode;
+    void el.offsetWidth;
+    el.classList.remove("switching-theme");
     try {
       localStorage.setItem("vy-theme", mode);
     } catch {}
@@ -121,6 +125,7 @@ export default function Header() {
       "Section",
     ]),
     ["Download resume", "/resume.pdf", "PDF"],
+    ["Recruiter mode","/recruiter","Page"],
     ["Toggle theme", "#theme", "Action"],
     ...Object.entries(social).map(([s, url]) => [s, url, "Profile"]),
     ...work.map((x) => [x.title, x.href, "Project"]),

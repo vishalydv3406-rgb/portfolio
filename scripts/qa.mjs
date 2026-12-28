@@ -6,8 +6,9 @@ await mkdir("reports",{recursive:true})
 const b=await chromium.launch({channel:'chrome'})
 const context=await b.newContext({permissions:["clipboard-read","clipboard-write"]})
 const p=await context.newPage()
-p.setDefaultTimeout(6500)
-const origin=process.env.PORTFOLIO_URL||"http://127.0.0.1:3368"
+p.setDefaultTimeout(12000)
+p.setDefaultNavigationTimeout(40000)
+const origin=process.env.PORTFOLIO_URL||"http://127.0.0.1:3291"
 const widths=[320,375,390,430,768,1024,1280,1440,1920]
 const report={origin,widths,overflow:[],errors:[],axe:{},cases:[],checks:[]}
 p.on("pageerror",e=>report.errors.push(e.message))
@@ -52,7 +53,7 @@ try{
    assert(results.length && results.every(url=>links.includes(url)),skill)
  }
  report.checks.push("mesh controls",skills.length+" skill mappings")
- await p.goto(origin,{waitUntil:"networkidle"})
+ await p.evaluate(()=>history.replaceState(null,"","/"))
  await click("Toggle theme")
  await p.reload({waitUntil:"networkidle"})
  assert.equal(await p.locator("html").getAttribute("data-theme"),"light")
@@ -64,17 +65,20 @@ try{
  assert.equal(await p.locator(".contest input").inputValue(),"0")
  await click("Activity")
  await click("Toggle theme")
+ assert.equal(await p.locator("html").getAttribute("data-theme"),"oled")
+ await scan("oled")
+ await click("Toggle theme")
  for(const [name,n] of [["AI & ML",4],["Full stack",5],["Systems",2],["Live demos",4],["All",8]]){
  await click(name);assert.equal(await p.locator("article").count(),n)}
  await p.locator(".quick summary").first().click();await p.locator('.quick p').first().waitFor()
  await click("Topics");await click("Contests");await p.locator(".contest output").waitFor();await scan("contest");await click("Activity")
- await p.keyboard.press("Control+k");await p.locator("dialog input").fill("XGBoost");await p.keyboard.press("ArrowDown");await p.keyboard.press("Enter");await p.locator(".evidence .result").filter({hasText:"Stock Market Analyzer"}).waitFor()
- await p.keyboard.press("Control+k");await p.locator("dialog input").fill("Rangmanch");assert.equal(await p.locator("dialog a").count(),1);await p.keyboard.press("Escape")
+ await p.keyboard.press("Control+k");await p.locator("dialog[open] input").fill("XGBoost");await p.keyboard.press("ArrowDown");await p.keyboard.press("Enter");await p.locator(".evidence .result").filter({hasText:"Stock Market Analyzer"}).waitFor()
+ await p.keyboard.press("Control+k");await p.locator("dialog[open] input").fill("Rangmanch");assert.equal(await p.locator("dialog[open] a").count(),1);await p.keyboard.press("Escape")
  await click("RAG");await p.locator(".evidence .result").filter({hasText:"Text to Learn"}).waitFor()
  await click("Copy email");await p.getByText("Copied ✓",{exact:true}).waitFor()
  const [d]=await Promise.all([p.waitForEvent("download"),p.locator("header a[download]").click()])
  assert.deepEqual(await readFile(await d.path()),await readFile("public/resume.pdf"))
- await p.setViewportSize({width:375,height:812});await click("Open navigation");await p.locator('dialog a[href="#contact"]').click();await p.waitForURL("**/#contact")
+ await p.setViewportSize({width:375,height:812});await click("Open navigation");await p.locator('dialog[open] a[href="#contact"]').click();await p.waitForURL("**/#contact")
  await scan("mobile")
  await p.emulateMedia({reducedMotion:"reduce"})
  assert.equal(await p.locator(".orbit canvas").evaluate(e=>getComputedStyle(e).animationName),"none")

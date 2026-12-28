@@ -7,6 +7,7 @@ import snapshot from "../data/stats.json";
 
 import profile from "../data/profile.json";
 import "./coding.css";
+import { Trends } from "./History";
 import { Heat, Contest } from "./Charts";
 
 const gh = snapshot.github;
@@ -81,7 +82,7 @@ function Dashboard({
   github,
 }: {
   status: string;
-  lc: typeof initial.leetcode;
+  lc: typeof initial.leetcode & {recent?: {title:string;slug:string;date:string}[]};
   github: typeof initial.github;
 }) {
   const end = Date.parse(lc.updated.slice(0, 10)) / 1000;
@@ -199,6 +200,10 @@ function Dashboard({
         LeetCode updated{" "}
         <time dateTime={lc.updated}>{updated(lc.updated)}</time>
       </small>
+      <Trends calendar={calendar} end={end} />
+      {!!lc.recent?.length && <details className="trends"><summary>Recently accepted solutions</summary>
+        {lc.recent.map(v=><a className="labrow" key={v.slug} href={"https://leetcode.com/problems/"+v.slug+"/"}>{v.title} <time>{v.date}</time></a>)}
+      </details>}
       <div className="gh-head">
         <h3>GitHub activity</h3>
         <a href={profile.github}>

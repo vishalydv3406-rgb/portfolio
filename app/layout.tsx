@@ -1,5 +1,8 @@
 import Link from "next/link";
 import "./style.css";
+import "./studio.css";
+import Views from "./Views";
+import Script from "next/script";
 import p from "../data/profile.json";
 import Header from "./Header";
 import { origin, social } from "./work";
@@ -26,7 +29,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(localStorage.getItem("vy-theme")==="light")document.documentElement.dataset.theme="light"}catch{}',
+              'try{const t=localStorage.getItem("vy-theme")||localStorage.getItem("theme");if(["light","oled"].includes(t))document.documentElement.dataset.theme=t}catch{}',
           }}
         />
       </head>
@@ -50,6 +53,8 @@ export default function Root({ children }: { children: React.ReactNode }) {
         </a>
         <Header />
         {children}
+        {process.env.VERCEL_ENV === "production" && process.env.ENABLE_WEB_ANALYTICS !== "true" && <Views />}
+        {process.env.ENABLE_WEB_ANALYTICS === "true" && <Script src="/_vercel/insights/script.js" strategy="lazyOnload" />}
         <footer className="wrap">
           <span>
             © {new Date().getFullYear()} {p.name}

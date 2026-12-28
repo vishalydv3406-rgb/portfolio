@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { work, origin } from "../../work";
 import { notFound } from "next/navigation";
+import Lab from "./Lab";
+import {Gallery,Progress} from "../../Extras";
 import Flow from "./Flow";
 import { Copy } from "../../Header";
 import Preview from "../../Preview";
@@ -29,6 +31,7 @@ export async function generateMetadata({ params }: Props) {
 const toc = {
   overview: "Overview",
   architecture: "Architecture",
+  playground: "Playground",
   decisions: "Design decisions",
   code: "Source excerpt",
   results: "Results & limits",
@@ -93,6 +96,7 @@ export default async function Project({ params }: Props) {
       </h1>
       <p className="lead">{x.summary}</p>
       <Actions x={x} detail />
+      <Progress /><a className="recruit" href="#playground">Try playground ↓</a>
       <div className="article-layout">
         <aside>
           <nav aria-label="Case study contents">
@@ -106,6 +110,7 @@ export default async function Project({ params }: Props) {
         </aside>
         <article>
           <Preview x={x} detail />
+          <Gallery slug={slug} />
           <section id="overview">
             <h2>The problem</h2>
             <p>{x.problem}</p>
@@ -130,8 +135,13 @@ export default async function Project({ params }: Props) {
             <p className="stack">
               {Array.from(new Set([...x.stack, ...x.ai])).join(" · ")}
             </p>
-            <Flow steps={x.steps} />
+            <Flow key={slug} slug={slug} steps={x.steps} />
           </section>
+          <h2 className="labtitle">Playground</h2>
+          <Lab key={slug} slug={slug} />
+          <details className="walkthrough"><summary>Watch the silent playground walkthrough</summary>
+            <video controls playsInline muted preload="none" aria-label={x.title + " sample playground walkthrough"} src={"/demos/" + slug + ".mp4"} />
+          </details>
           <section id="decisions">
             <h2>Design decisions</h2>
             <p>{x.implementation}</p>

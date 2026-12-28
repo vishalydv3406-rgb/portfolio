@@ -11,6 +11,11 @@ import { Copy } from "./Header";
 import Projects from "./Projects";
 import Skills from "./Skills";
 import Coding from "./Coding";
+import Ask from "./Ask";
+import {Timeline} from "./History";
+import {Status} from "./Status";
+import {Resume} from "./Extras";
+import {notes} from "./notes";
 import Knot from "./Knot";
 function Profiles() {
   return (
@@ -64,12 +69,18 @@ export default function Page() {
             </a>
           </div>
           <Profiles />
+          <div className="quicklinks"><a className="recruit" href="/recruiter">Recruiter mode ↗</a><Ask /></div>
         </div>
         <Knot />
       </div>
       <Projects />
+      <div className="wrap"><Status /></div>
       <Coding />
       <Skills />
+      <section id="journal" className="wrap section">
+        <h2>Engineering journal<span>.</span></h2>
+        <div className="journal">{notes.map(n=><a key={n.slug} href={"/journal/"+n.slug}><small>{n.topic}</small><strong>{n.title} ↗</strong></a>)}</div>
+      </section>
       <section id="about" className="wrap section reveal split">
         <div>
           <h2>
@@ -115,6 +126,7 @@ export default function Page() {
               alongside other engineers.
             </li>
           </ol>
+          <Timeline />
         </div>
       </section>
       <section className="wrap section reveal contact" id="contact">
@@ -136,8 +148,13 @@ export default function Page() {
             Download resume
           </a>
         </div>
+        <Resume />
         <Profiles />
+        <details className="privacy"><summary>Page analytics</summary><p>Production page views help me see which projects people read. The page counter logs only the page path and skips Do Not Track and Global Privacy Control requests. Questions and playground input stay in your browser.</p></details>
       </section>
+      <div className="dock" role="navigation" aria-label="Quick links">
+        <a href="#projects">Projects</a><a href="#journal">Journal</a><a href="/recruiter">Recruiter</a><a href="#contact">Contact</a>
+      </div>
     </main>
   );
 }

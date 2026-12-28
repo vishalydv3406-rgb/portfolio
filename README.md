@@ -20,10 +20,22 @@ Check the two updated fields at https://vishal-yadav-3406.vercel.app/api/stats a
 
 ## Checks
 
-Run `npm test`, `npm run lint` and `npm run build`. Start the production build with `npm start -- -H 127.0.0.1 -p 3368`. Create reports/ and run `node scripts/qa.mjs` with Chrome installed. This checks project filters, skills, keyboard navigation, résumé downloads, accessibility and case studies at multiple screen widths. Set REFRESH_OG=1 to update public/og.png. Set PORTFOLIO_URL to test a different local port.
+Run `npm test`, `npm run lint` and `npm run build`. Start the production build with `npm start -- -H 127.0.0.1 -p 3291`. Create reports/ and run `node scripts/qa.mjs` with Chrome installed. This checks project filters, skills, keyboard navigation, résumé downloads, accessibility and case studies at multiple screen widths. Set REFRESH_OG=1 to update public/og.png. Set PORTFOLIO_URL to test a different local port.
 
 ## Deployment
 
 Push to `main` to trigger a production build on Vercel. After the build succeeds, Vercel serves the new version at [vishal-yadav-3406.vercel.app](https://vishal-yadav-3406.vercel.app). Check the deployment's commit SHA against `git rev-parse HEAD` when verifying a release.
 
 Uses the Vercel Next.js preset. The canonical origin comes from SITE_URL or data/profile.json. Verify the public PDF and metadata after publishing.
+
+## Interactive portfolio
+
+The recruiter page is at /recruiter. Engineering articles live in app/notes.ts. The examples in the project playgrounds run locally. The video clips show those samples. The movie gallery comes from movie-rec at 11dbe563, under docs/screenshots. The forecast comparison uses columns from results/summary.csv in vishal-stock-market-analyzer, rounded to four decimals.
+
+The assistant retrieves passages from case studies and notes. Where a browser already has an available LanguageModel it can reorder the top matches. The displayed excerpts always come from the portfolio.
+
+The /api/availability snapshot checks configured project URLs and recent public events. It revalidates after 24 hours on demand. A failed check can reflect a blocked HEAD request. LeetCode accepted submissions use an independent daily cache. Submission counts include retries.
+
+Production page counts appear as portfolio_view events in Vercel logs. The event contains only a known route. No cookies or question text are collected by the counter. Host log retention applies. To switch to Vercel Web Analytics enable it on the project first and set ENABLE_WEB_ANALYTICS=true.
+
+Run node scripts/interactive.mjs against the same production server as the browser checks. CHROME_PATH may specify a local Chrome executable. CI checks responsiveness, interactions, accessibility, and mobile Lighthouse budgets.

@@ -134,7 +134,7 @@ export const social = {
   LinkedIn: p.linkedin,
   LeetCode: p.leetcode,
 };
-export const sections = ["Projects", "Coding", "Skills", "About", "Contact"];
+export const sections = ["Projects", "Coding", "Skills", "Journal", "About", "Contact"];
 export const groups: Record<string, string[]> = {
   "Programming languages": [
     "Python",
