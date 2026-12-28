@@ -4,10 +4,14 @@ export const revalidate = 86400;
 export const dynamic = "force-static";
 async function check(url: string) {
   try {
-    const res = await fetch(url, {
+    let res = await fetch(url, {
       method: "HEAD",
       signal: AbortSignal.timeout(5000),
     });
+    if (res.status === 405 || res.status === 501) {
+      res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+      await res.body?.cancel();
+    }
     return res.ok
       ? "reachable"
       : res.status === 404 || res.status === 410

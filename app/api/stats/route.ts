@@ -56,6 +56,7 @@ async function refresh() {
     leetcode: { ...lc, recent: recent.items },
     github: {
       repos: gh.repos,
+      repositories: gh.repositories,
       activity: gh.activity ?? [],
       breakdown: gh.repositories.reduce(
         (out: Record<string, number>, r: { language: string | null }) => {

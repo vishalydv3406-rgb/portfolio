@@ -35,6 +35,11 @@ async function sizes(name){
 const click=async name=>p.getByRole("button",{name,exact:true}).first().click()
 try{
  await p.goto(origin,{waitUntil:"networkidle"})
+ const stats = await (await p.request.get(origin+"/api/stats")).json()
+ assert.equal(stats.github.repositories.length,stats.github.repos)
+ assert.equal(stats.leetcode.solved,stats.leetcode.easy+stats.leetcode.medium+stats.leetcode.hard)
+ assert.equal(await p.getByText(/Live refresh unavailable/).count(),0)
+ report.checks.push("stats API and dashboard")
  await sizes("home")
  const links=await p.locator("article .case").evaluateAll(a=>a.map(l=>l.href))
  assert.equal(links.length,8)
