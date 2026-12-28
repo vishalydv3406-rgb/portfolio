@@ -7,12 +7,15 @@ import snapshot from "../data/stats.json";
 
 import profile from "../data/profile.json";
 import "./coding.css";
+import { Heat, Contest } from "./Charts";
 
 const gh = snapshot.github;
 const initial = {
   leetcode: snapshot.leetcode,
   github: {
     repos: gh.repos,
+    activity: gh.activity,
+    repositories: gh.repositories,
     updated: gh.updated,
     stars: gh.repositories.reduce((a, r) => a + r.stars, 0),
     languages: new Set(gh.repositories.map((r) => r.language).filter(Boolean))
@@ -21,10 +24,16 @@ const initial = {
 };
 function updated(iso: string) {
   // Fixed UTC+05:30 keeps server and browser text identical.
-  return new Date(Date.parse(iso)+19800000).toISOString().slice(0,16).replace("T"," ")+" IST";
+  return (
+    new Date(Date.parse(iso) + 19800000)
+      .toISOString()
+      .slice(0, 16)
+      .replace("T", " ") + " IST"
+  );
 }
 export default function Coding() {
-  const [stats, setStats] = useState(initial);
+  const [stats, setStats] = useState(initial),
+    [status, report] = useState("loading");
   useEffect(() => {
     const controller = new AbortController();
     async function read() {
@@ -33,15 +42,21 @@ export default function Coding() {
           signal: controller.signal,
           cache: "no-store",
         });
-        if (!response.ok) return;
+        if (!response.ok) throw Error();
         const data = await response.json();
         if (
           data.leetcode?.username === initial.leetcode.username &&
-          data.github?.updated
-        )
+          data.github?.updated &&
+          Array.isArray(data.github.repositories) &&
+          data.leetcode.topics?.length &&
+          data.leetcode.contests &&
+          data.leetcode.calendar
+        ) {
           setStats(data);
+          report("ready");
+        } else throw Error();
       } catch {
-        /* Keep the build snapshot while offline. */
+        if (!controller.signal.aborted) report("offline");
       }
     }
     void read();
@@ -53,6 +68,7 @@ export default function Coding() {
   }, []);
   return (
     <Dashboard
+      status={status}
       key={stats.leetcode.updated}
       lc={stats.leetcode}
       github={stats.github}
@@ -60,9 +76,11 @@ export default function Coding() {
   );
 }
 function Dashboard({
+  status,
   lc,
   github,
 }: {
+  status: string;
   lc: typeof initial.leetcode;
   github: typeof initial.github;
 }) {
@@ -82,16 +100,29 @@ function Dashboard({
   ] as const;
 
   const [view, setView] = useState(0);
-  const [index, setIndex] = useState(181);
-  const day = days[index];
+
   return (
-    <section id="coding" className="wrap">
+    <section id="coding" className="wrap reveal section">
       <div className="cp-title">
-        <h2>Coding practice</h2>
+        <h2>
+          Coding practice<span>.</span>
+        </h2>
         <a href={profile.leetcode}>
           LeetCode <ArrowUpRight size={16} aria-hidden />
         </a>
       </div>
+      {status === "loading" && (
+        <div
+          role="status"
+          aria-label="Refreshing public statistics"
+          className="skeleton"
+        />
+      )}
+      {status === "offline" && (
+        <p role="status">
+          Live refresh unavailable. Showing the last saved statistics.
+        </p>
+      )}
       <div className="cp-layout">
         <div className="cp-card">
           <p>
@@ -109,7 +140,12 @@ function Dashboard({
               <b>{count}</b>
             </p>
           ))}
-          <small>{lc.badges.length} badges</small>
+          <small>
+            {lc.badges.length > 0 &&
+              lc.badges.length +
+                " badges · " +
+                Array.from(new Set(lc.badges)).join(", ")}
+          </small>
         </div>
         <div className="cp-card">
           <div className="cp-toggle">
@@ -129,40 +165,7 @@ function Dashboard({
                 {lc.activeDays} active days · {lc.streak}-day streak over the
                 past year
               </p>
-              <div
-                className="cp-grid"
-                role="img"
-                aria-label="Daily submissions for the last 26 weeks. Select a date below to inspect it."
-              >
-                {days.map((d) => (
-                  <span
-                    key={d.date}
-                    title={d.date + " · " + d.count}
-                    onMouseEnter={() => setIndex(days.indexOf(d))}
-                    onClick={() => setIndex(days.indexOf(d))}
-                    style={{
-                      background: d.count ? "var(--accent)" : "var(--line)",
-                      opacity: d.count ? Math.min(1, 0.26 + d.count * 0.08) : 1,
-                      outline: d.date === day.date ? "1px solid var(--fg)" : "",
-                    }}
-                  />
-                ))}
-              </div>
-              <div className="cp-date">
-                <input
-                  type="range"
-                  aria-label="Submission date"
-                  min={0}
-                  max={days.length - 1}
-                  value={index}
-                  aria-valuetext={day.date + ", " + day.count + " submissions"}
-                  onChange={(e) => setIndex(Number(e.target.value))}
-                />
-                <output>
-                  {day.date} · {day.count} submission
-                  {day.count === 1 ? "" : "s"}
-                </output>
-              </div>
+              <Heat days={days} />
             </>
           )}
           {view === 1 && (
@@ -189,44 +192,64 @@ function Dashboard({
               </div>
             </>
           )}
-          {view === 2 && (
-            <>
-              <p>{lc.contests.length} contests</p>
-
-              <details>
-                <summary>Contest results</summary>
-                {[...lc.contests].reverse().map((x) => (
-                  <p className="cp-result" key={x.contest.title}>
-                    {x.contest.title} · {dayLabel(x.contest.startTime)}
-                    <br />
-                    {x.problemsSolved}/{x.totalProblems} solved
-                  </p>
-                ))}
-              </details>
-            </>
+          {view === 2 && <Contest lc={lc} />}
+        </div>
+      </div>
+      <small>
+        LeetCode updated{" "}
+        <time dateTime={lc.updated}>{updated(lc.updated)}</time>
+      </small>
+      <div className="gh-head">
+        <h3>GitHub activity</h3>
+        <a href={profile.github}>
+          View profile <ArrowUpRight size={16} />
+        </a>
+      </div>
+      <div className="cp-layout">
+        <div className="cp-card gh">
+          <p>
+            <strong>{github.repos}</strong> public repositories
+          </p>
+          {github.stars > 0 && <p>{github.stars} stars</p>}
+          <small>Primary languages</small>
+          <p>
+            {Array.from(
+              new Set(
+                github.repositories.map((r) => r.language).filter(Boolean),
+              ),
+            ).join(" · ")}
+          </p>
+          <small>Recent pushes</small>
+          {[...github.repositories]
+            .filter((r) => r.pushed)
+            .sort((a, b) => b.pushed.localeCompare(a.pushed))
+            .slice(0, 3)
+            .map((r) => (
+              <a key={r.name} href={profile.github + "/" + r.name}>
+                {r.name} <time>{r.pushed.slice(0, 10)}</time>
+              </a>
+            ))}
+        </div>
+        <div className="cp-card">
+          <p>GitHub contributions · Last 26 weeks</p>
+          {github.activity?.length ? (
+            <Heat
+              github
+              days={github.activity.map((v) => ({
+                date: v.date,
+                count: v.level,
+              }))}
+            />
+          ) : (
+            <p>
+              Contribution history unavailable.{" "}
+              <a href={profile.github}>See GitHub</a>
+            </p>
           )}
         </div>
       </div>
       <small>
-        LeetCode data updated{" "}
-        <time dateTime={lc.updated}>{updated(lc.updated)}</time>
-      </small>
-      <div className="cp-card gh-stats">
-        <a href={profile.github}>
-          GitHub <ArrowUpRight size={16} aria-hidden />
-        </a>
-        <div>
-          <strong>{github.repos}</strong> public repositories
-        </div>
-        <div>
-          <strong>{github.stars}</strong> stars
-        </div>
-        <div>
-          <strong>{github.languages}</strong> primary languages
-        </div>
-      </div>
-      <small>
-        GitHub data updated{" "}
+        GitHub updated{" "}
         <time dateTime={github.updated}>{updated(github.updated)}</time>
       </small>
     </section>

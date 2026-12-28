@@ -1,37 +1,82 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import p from "../data/profile.json";
+import { Pause, Play, ArrowUpRight } from "lucide-react";
+import { work } from "./work";
 export default function Knot() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [active, set] = useState(-1);
+  const root = useRef<HTMLDivElement>(null),
+    canvas = useRef<HTMLCanvasElement>(null);
+  const [paused, pause] = useState(false);
   useEffect(() => {
-    const c = canvas.current!,
-      ctx = c.getContext("2d")!;
-    const worker = new Worker("/knot.js");
-    worker.onmessage = ({ data }) => {
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.drawImage(data, 0, 0);
-      data.close();
+    const container = root.current!,
+      c = canvas.current!;
+    const media = matchMedia("(min-width:761px)");
+    let worker: Worker | undefined,
+      visible = false;
+    function sync() {
+      const on = visible && media.matches && !document.hidden;
+      container.classList.toggle("running", on);
+      if (!on || worker || !window.OffscreenCanvas) return;
+      worker = new Worker("/knot.js");
+      worker.onmessage = ({ data }) => {
+        c.getContext("2d")?.drawImage(data, 0, 0);
+        data.close();
+        container.classList.add("painted");
+        worker?.terminate();
+      };
+      worker.postMessage(-1);
+    }
+    const watch = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      sync();
+    });
+    watch.observe(container);
+    media.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      worker?.terminate();
+      watch.disconnect();
+      media.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
     };
-    worker.postMessage(active);
-    return () => worker.terminate();
-  }, [active]);
+  }, []);
   return (
-    <div className="knot" onMouseLeave={() => set(-1)}>
-      <canvas ref={canvas} width="1020" height="940" aria-hidden="true" />
-      {["Applied AI", "Algorithms", "Data science"].map((s, i) => (
-        <a
-          key={s}
-          className={"node n" + i}
-          onFocus={() => set(i)}
-          onBlur={() => set(-1)}
-          onMouseEnter={() => set(i)}
-          href={"/projects/" + p.projects[i].repo}
-        >
+    <div
+      ref={root}
+      className={"mesh" + (paused ? " paused" : "")}
+      onPointerMove={(e) => {
+        if (paused || e.pointerType !== "mouse") return;
+        const b = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty(
+          "--tilt",
+          ((e.clientX - b.left) / b.width - 0.5) * 16 + "deg",
+        );
+        e.currentTarget.style.setProperty(
+          "--lift",
+          ((e.clientY - b.top) / b.height - 0.5) * 18 + "px",
+        );
+      }}
+      onPointerLeave={(e) => {
+        e.currentTarget.style.removeProperty("--tilt");
+        e.currentTarget.style.removeProperty("--lift");
+      }}
+    >
+      <div className="orbit">
+        <canvas aria-hidden ref={canvas} width="1020" height="940" />
+      </div>
+      {["Applied AI", "Algorithms", "Backend"].map((s, i) => (
+        <a key={s} href={work[i].href} className={"node n" + i}>
           <i />
-          {active === i ? p.projects[i].title : s}
+          {s}
+          <ArrowUpRight size={13} />
         </a>
       ))}
+      <button
+        className="pause"
+        aria-label={paused ? "Play mesh" : "Pause mesh"}
+        onClick={() => pause(!paused)}
+      >
+        {paused ? <Play size={15} /> : <Pause size={15} />}
+      </button>
     </div>
   );
 }

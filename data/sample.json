@@ -1,0 +1,28 @@
+{
+  "packet": "====================================\n  Vishal Packet Inspector v1.0\n  Author: Vishal Yadav\n====================================\n\nOpened PCAP file: test_dpi.pcap\n  Version: 2.4\n  Snaplen: 65535 bytes\n  Link type: 1 (Ethernet)\n\n--- Reading packets ---\n\n========== Packet #1 ==========\nTime: 2023-11-15 03:43:20.828759\n\n[Ethernet]\n  Source MAC:      00:11:22:33:44:55\n  Destination MAC: aa:bb:cc:dd:ee:ff\n  EtherType:       0x0800 (IPv4)\n\n[IPv4]\n  Source IP:      192.168.1.100\n  Destination IP: 142.250.185.206\n  Protocol:       TCP\n  TTL:            64\n\n[TCP]\n  Source Port:      62191\n  Destination Port: 443\n  Sequence Number:  1000\n  Ack Number:       0\n  Flags:            SYN\n\n(Stopped after 1 packets)\n\n====================================\nSummary:\n  Total packets read:  1\n  Parse errors:        0\n====================================",
+  "question": "How does a queue order requests?",
+  "claim": {
+    "text": "A queue processes requests in first-in, first-out order.",
+    "evidence_ids": [
+      "1"
+    ]
+  },
+  "bench": [
+    {
+      "name": "Persistence",
+      "mae": 1.499
+    },
+    {
+      "name": "XGBoost",
+      "mae": 1.578
+    },
+    {
+      "name": "LSTM",
+      "mae": 1.519
+    },
+    {
+      "name": "H Adaptive multimodal",
+      "mae": 1.515
+    }
+  ]
+}

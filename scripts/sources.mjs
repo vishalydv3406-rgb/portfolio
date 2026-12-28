@@ -11,8 +11,8 @@ const query = `query user($u:String!){
     userCalendar{ totalActiveDays streak submissionCalendar }
     tagProblemCounts{advanced{tagName problemsSolved} intermediate{tagName problemsSolved} fundamental{tagName problemsSolved}}
   }
-  userContestRanking(username:$u){attendedContestsCount}
-  userContestRankingHistory(username:$u){attended problemsSolved totalProblems contest{title startTime}}
+  userContestRanking(username:$u){rating attendedContestsCount}
+  userContestRankingHistory(username:$u){attended rating problemsSolved totalProblems contest{title startTime}}
 }`;
 async function request(url, options = {}) {
   const response = await fetch(url, {
@@ -58,6 +58,7 @@ export async function leetcode(profile) {
   const contests = z
     .array(
       z.object({
+        rating: z.number().positive(),
         problemsSolved: n,
         totalProblems: n,
         contest: z.object({ title: text, startTime: n }),
@@ -76,6 +77,10 @@ export async function leetcode(profile) {
     medium,
     hard,
     contests,
+    rating: Math.round(
+      z.number().positive().parse(data.userContestRanking.rating),
+    ),
+    peak: Math.round(Math.max(...contests.map((x) => x.rating))),
     activeDays: n.parse(totalActiveDays),
     streak: n.parse(streak),
     calendar,
@@ -91,6 +96,16 @@ export async function github(profile) {
     Accept: "application/vnd.github+json",
   };
   const base = "https://api.github.com/users/" + login;
+  const activity = fetch(
+    "https://github.com/users/" + login + "/contributions",
+    {
+      headers: { "User-Agent": headers["User-Agent"] },
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    },
+  )
+    .then(async (r) => (r.ok ? calendarLevels(await r.text()) : []))
+    .catch(() => []);
   const publicRepos = [];
   for (let page = 1; ; page++) {
     const batch = await request(
@@ -119,7 +134,25 @@ export async function github(profile) {
   return {
     login,
     repos: repositories.length,
+    activity: await activity,
     repositories,
     updated: timestamp(),
   };
+}
+
+// Only use dated public cells. GitHub's intensity is relative, not a count.
+export function calendarLevels(html) {
+  const cells = Array.from(
+    html.matchAll(/data-date="(\d{4}-\d\d-\d\d)"[^>]*data-level="([0-4])"/g),
+    (m) => ({ date: m[1], level: Number(m[2]) }),
+  ).sort((a, b) => a.date.localeCompare(b.date));
+  if (
+    cells.length < 180 ||
+    cells.some(
+      (v, i) =>
+        i && Date.parse(v.date) - Date.parse(cells[i - 1].date) !== 86400000,
+    )
+  )
+    return [];
+  return cells.slice(-182);
 }

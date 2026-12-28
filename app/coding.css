@@ -179,32 +179,152 @@
   }
 }
 
-.gh-stats {
+.gh-head,
+.gh-head a,
+.gh a,
+.legend {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
+}
+.gh-head,
+.gh a {
   justify-content: space-between;
-  margin: 24px 0 12px;
 }
-.gh-stats a {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.gh-head {
+  margin: 40px 0 20px;
+  flex-wrap: wrap;
+}
+.gh-head a,
+.gh a {
   color: var(--accent);
+  font-size: 14px;
 }
-.gh-stats div {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.gh a {
+  font-size: 13px;
+  min-height: 32px;
+  overflow-wrap: anywhere;
+}
+.gh time {
+  font-size: 12px;
+  white-space: nowrap;
   color: var(--muted);
 }
-.gh-stats div strong {
-  font-size: 26px;
+.gh small {
+  display: block;
+  margin: 16px 0 4px;
 }
-@media (max-width: 720px) {
-  .gh-stats {
-    display: grid;
-    gap: 14px;
+.cp-grid {
+  gap: 3px;
+  margin: 0;
+  grid-template-rows: repeat(7, 1fr);
+}
+.cp-grid span {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  cursor: pointer;
+}
+.heat {
+  margin-top: 16px;
+}
+.week {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  height: clamp(120px, 12vw, 160px);
+}
+.week > div:first-child {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  align-items: center;
+}
+.months {
+  margin: 0 0 8px 32px;
+  display: grid;
+  grid-template-columns: repeat(26, 1fr);
+}
+.months,
+.week {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.cp-date {
+  margin: 10px 0;
+  gap: 4px;
+}
+.cp-date input,
+.contest input {
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--accent);
+}
+.cp-date input {
+  min-width: 90px;
+}
+.legend {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.legend i {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+}
+.contest svg {
+  display: block;
+  width: 100%;
+  max-height: 160px;
+  cursor: pointer;
+}
+.contest output {
+  display: block;
+  margin-bottom: 10px;
+}
+.cp-card details summary {
+  padding: 8px 0;
+}
+.cp-card meter {
+  accent-color: var(--accent);
+}
+.cp-toggle + * {
+  animation: rise 0.22s ease-out;
+}
+#coding .cp-card .cp-row {
+  margin-bottom: 20px;
+}
+.skeleton {
+  height: 3px;
+  background: var(--accent);
+  animation: pulse 1s alternate infinite;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.2;
+  }
+}
+@media (max-width: 500px) {
+  .cp-grid {
+    gap: 2px;
+  }
+  .cp-card {
+    padding: 14px;
+  }
+  .months,
+  .week {
+    font-size: 10px;
+  }
+  .cp-toggle {
+    gap: 0;
+  }
+  .cp-toggle button {
+    padding: 6px 4px;
+  }
+  .cp-date {
+    display: block;
+  }
+  .cp-topic {
+    font-size: 12px;
+    overflow-wrap: anywhere;
   }
 }

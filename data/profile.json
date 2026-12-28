@@ -30,7 +30,30 @@
         "BM25",
         "Hybrid search",
         "Bayesian knowledge tracing"
-      ]
+      ],
+      "path": "shared/tutor.js",
+      "line": 174,
+      "snippet": "const cited = result.evidence.map(({ id, quote }) => {\n  const doc = sources[id];\n  const normalize = (text) => text.trim().replace(/\\s+/gu, \" \");\n  if (\n    !doc ||\n    quote.trim().length < 8 ||\n    !normalize(doc.passage).includes(normalize(quote))\n  ) {\n    invalidCitation = true;\n    throw Error();\n  }\n  return { ...doc, passage: quote };\n});",
+      "image": "text",
+      "live": "https://text-to-learn-gules.vercel.app",
+      "summary": "An AI tutor that answers questions with citations from your study material.",
+      "problem": "A fluent answer is hard to trust when a student can’t trace it to the lesson. Exact terms also miss questions phrased in different words.",
+      "steps": [
+        [
+          "Course material",
+          "The React studio turns documents into lessons and passages for a course."
+        ],
+        [
+          "Hybrid search",
+          "Express combines lexical and embedding rankings. A failed embedding request leaves the keyword path usable."
+        ],
+        [
+          "Answer review",
+          "The tutor checks excerpts against retrieved text before displaying citations. A reviewer can still miss a misleading interpretation."
+        ]
+      ],
+      "result": "10 of 10 local tutor tests passed, including checks for invalid citations and unsupported answers. These tests cover behavior, not factual accuracy on unseen courses.",
+      "next": "Measure retrieval recall and citation accuracy separately with instructor-labelled questions."
     },
     {
       "title": "Vishal Rangmanch",
@@ -52,7 +75,30 @@
         "TF-IDF",
         "Collaborative filtering",
         "Model evaluation"
-      ]
+      ],
+      "path": "planner.py",
+      "line": 58,
+      "snippet": "for value, _, film in shortlist:\n    for n in range(slots, 0, -1):\n        for used, (score, chosen) in dp[n - 1].items():\n            length = used + film.runtime\n            if length <= remaining and score + value > dp[n].get(length, (-1,))[0]:\n                dp[n][length] = (score + value, chosen + [film])",
+      "image": "film",
+      "live": "https://movie-rec-weld.vercel.app",
+      "summary": "A film discovery engine that plans a movie night around your available time.",
+      "problem": "A list of individually relevant films can run past the end of the evening. The planner needs to consider both relevance and runtime.",
+      "steps": [
+        [
+          "Archive",
+          "A batch job computes TF-IDF similarities in blocks of 64 rows and saves up to 12 neighbors per film."
+        ],
+        [
+          "Ranking",
+          "The recommender uses content and collaborative signals. The offline MovieLens experiment compares four strategies."
+        ],
+        [
+          "Planner",
+          "FastAPI passes runtime and slot constraints to a dynamic program. Each state keeps the best score for a film count and elapsed time."
+        ]
+      ],
+      "result": "All 544,781 similarity links point to other valid titles. On MovieLens, hybrid and collaborative ranking were close at 0.1189 and 0.1183 NDCG@10. The experiment does not establish a meaningful difference between them.",
+      "next": "Test cold-start users separately and check the runtime of the optimal planner under concurrent requests."
     },
     {
       "title": "Stock Market Analyzer",
@@ -75,7 +121,30 @@
         "XGBoost",
         "Model evaluation",
         "LSTM"
-      ]
+      ],
+      "path": "train.py",
+      "line": 68,
+      "snippet": "def bootstrap(diff):\n    rng=np.random.default_rng(42)\n    starts=rng.integers(0,len(diff),(2000,(len(diff)+9)//10))\n    idx=((starts[:,:,None]+np.arange(10))%len(diff)).reshape(2000,-1)[:,:len(diff)]\n    return np.quantile(diff[idx].mean(1),[.025,.975])",
+      "image": "stock",
+      "live": "https://vishalydv3406-rgb.github.io/vishal-stock-market-analyzer/",
+      "summary": "A forecasting study that tests when financial text adds value to price history.",
+      "problem": "Random train and test splits can let future observations influence earlier predictions. A fair comparison also needs a simple benchmark.",
+      "steps": [
+        [
+          "Time series",
+          "Align market features and dated text by company and forecast origin."
+        ],
+        [
+          "Model fitting",
+          "Train candidate models on earlier observations and use a separate period to set ensemble weights."
+        ],
+        [
+          "Evaluation",
+          "Calibrate intervals before testing. Compare paired errors in blocks to preserve some dependence across nearby observations."
+        ]
+      ],
+      "result": "The paired intervals favored persistence in 20 settings and the ensemble in seven. The remaining intervals included zero. Settings overlap, so the counts are exploratory.",
+      "next": "Repeat the frozen evaluation on a later period and adjust for multiple comparisons."
     },
     {
       "title": "HireAI",
@@ -112,7 +181,10 @@
         ]
       ],
       "result": "JUnit tests cover valid and invalid state transitions.",
-      "next": "Test simultaneous submissions for the same position."
+      "next": "Test simultaneous submissions for the same position.",
+      "path": "backend/src/main/java/com/hireai/application/service/ApplicationService.java",
+      "line": 52,
+      "snippet": "if (job.getStatus() != Job.JobStatus.PUBLISHED) {\n    throw new BusinessException(\"This job posting is not currently accepting applications\");\n}\n\nif (applicationRepository.existsByJobIdAndCandidateId(job.getId(), candidate.getId())) {\n    throw new ConflictException(\"You have already submitted an application for this position\");\n}"
     },
     {
       "title": "ScholarMind",
@@ -151,7 +223,10 @@
         "BM25",
         "Hybrid search",
         "Reciprocal rank fusion"
-      ]
+      ],
+      "path": "backend/app/retrieval.py",
+      "line": 82,
+      "snippet": "def reciprocal_rank_fusion(*rankings: list[dict], limit: int = 8, constant: int = 60) -> list[dict]:\n    merged: dict[str, dict] = {}\n    for ranking in rankings:\n        for rank, item in enumerate(ranking, start=1):\n            record = merged.setdefault(item[\"id\"], {**item, \"score\": 0.0, \"signals\": {}})\n            record[\"score\"] += 1.0 / (constant + rank)\n            record[\"signals\"][\"dense\" if \"similarity\" in item else \"lexical\"] = item.get(\"score\")\n    result = list(merged.values())\n    result.sort(key=lambda item: (-item[\"score\"], item[\"page_number\"], item[\"id\"]))\n    return result[:limit]"
     },
     {
       "title": "Packet Inspector",
@@ -183,7 +258,10 @@
         ]
       ],
       "result": "The default CMake target builds the offline reader, parser and command-line entry point.",
-      "next": "Add expected-output tests for the sample capture."
+      "next": "Add expected-output tests for the sample capture.",
+      "path": "src/main.cpp",
+      "line": 128,
+      "snippet": "if (PacketParser::parse(raw_packet, parsed_packet)) {\n    printPacketSummary(parsed_packet, packet_count);\n} else {\n    std::cerr << \"Warning: Failed to parse packet #\" << packet_count << \"\\n\";\n    parse_errors++;\n}"
     },
     {
       "title": "Cipherlane",
@@ -216,7 +294,10 @@
         ]
       ],
       "result": "Reloading ends the session. Use fictional data in the public demo.",
-      "next": "Test delayed receipts across browsers."
+      "next": "Test delayed receipts across browsers.",
+      "path": "src/chat.js",
+      "line": 67,
+      "snippet": "function bubble(text, mine, mode) {\n  $(\"empty\").hidden = true;\n  const box = document.createElement(\"div\"),\n    tag = document.createElement(\"span\"),\n    content = document.createElement(\"div\");\n  box.className = mine ? \"mine\" : \"theirs\";\n  content.textContent = text;\n  tag.textContent = (mine ? \"You · sent\" : \"Peer · verified\") + \" · \" + mode;\n  box.append(content, tag);\n  $(\"history\").append(box);\n  $(\"history\").scrollTop = $(\"history\").scrollHeight;"
     },
     {
       "title": "InkFlow",
@@ -248,8 +329,12 @@
         ]
       ],
       "result": "My contribution focused on the interface. The original project supplied the drawing and collaboration features.",
-      "next": "Test board links and browser navigation."
+      "next": "Test board links and browser navigation.",
+      "path": "frontend/src/App.js",
+      "line": 15,
+      "snippet": "const routes = [\n  { path: \"/\", element: <Home />, navbar: true },\n  { path: \"/login\", element: <Login />, navbar: true },\n  { path: \"/register\", element: <Registration />, navbar: true },\n  { path: \"/workspace\", element: <WorkspacePage />, navbar: false },\n  { path: \"/canvas/:canvasId\", element: <CanvasPage />, navbar: false },\n  { path: \"/profile\", element: <Profile />, navbar: false },\n];"
     }
   ],
-  "portfolio": "https://vishal-yadav-3406.vercel.app"
+  "portfolio": "https://vishal-yadav-3406.vercel.app",
+  "email": "vishalydv3406@gmail.com"
 }

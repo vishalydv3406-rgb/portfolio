@@ -9,7 +9,7 @@ export const preferredRegion = "iad1";
 export const maxDuration = 45;
 
 async function refresh() {
-  const cache = getCache({ namespace: "vishal-yadav-3406-stats-v1" });
+  const cache = getCache({ namespace: "vishal-yadav-3406-stats-v2" });
   const [lc, gh] = await Promise.all([
     daily(cache, "leetcode", fallback.leetcode, () => leetcode(profile)),
     daily(cache, "github", fallback.github, () => github(profile)),
@@ -18,6 +18,8 @@ async function refresh() {
     leetcode: lc,
     github: {
       repos: gh.repos,
+      activity: gh.activity ?? [],
+      repositories: gh.repositories,
       updated: gh.updated,
       stars: gh.repositories.reduce(
         (n: number, r: { stars: number }) => n + r.stars,

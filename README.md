@@ -10,7 +10,7 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev`, then open http://localhost:
 
 ## Content
 
-Edit data/profile.json for project evidence. Keep the first three entries aligned with app/work.ts and app/Knot.tsx. Replace public/resume.pdf only with the public version. The build runs scripts/sync.mjs to prepare a fallback snapshot.
+Edit data/profile.json for project evidence. Keep repository slugs stable to preserve URLs. Set display order, captions, roles, evidence and skill groups in app/work.ts. The first three entries there are featured. Keep app/Knot.tsx links aligned. Update the WebP files in public and the examples in data/sample.json from reproducible output. Skill examples live in app/Skills.tsx. Technology marks in public/skills.svg are from [Simple Icons](https://simpleicons.org/) and belong to their respective owners. Replace public/resume.pdf only with the public version. The build runs scripts/sync.mjs to prepare a fallback snapshot.
 
 ## Daily statistics
 
@@ -20,10 +20,10 @@ Check the two updated fields at https://vishal-yadav-3406.vercel.app/api/stats a
 
 ## Checks
 
-Run `npm test`, `npm run lint` and `npm run build`. Start the production build with `npm start -- -H 127.0.0.1 -p 3291`. Create reports/ and run `node scripts/qa.mjs` with Chrome installed. This checks project filters, skills, keyboard navigation, résumé downloads, accessibility and case studies at multiple screen widths. It also refreshes public/og.png.
+Run `npm test`, `npm run lint` and `npm run build`. Start the production build with `npm start -- -H 127.0.0.1 -p 3368`. Create reports/ and run `node scripts/qa.mjs` with Chrome installed. This checks project filters, skills, keyboard navigation, résumé downloads, accessibility and case studies at multiple screen widths. Set REFRESH_OG=1 to update public/og.png. Set PORTFOLIO_URL to test a different local port.
 
 ## Deployment
 
 Push to `main` to trigger a production build on Vercel. After the build succeeds, Vercel serves the new version at [vishal-yadav-3406.vercel.app](https://vishal-yadav-3406.vercel.app). Check the deployment's commit SHA against `git rev-parse HEAD` when verifying a release.
 
-Uses the Vercel Next.js preset. The canonical origin comes from SITE_URL or VERCEL_PROJECT_PRODUCTION_URL. Verify the public PDF and metadata after publishing.
+Uses the Vercel Next.js preset. The canonical origin comes from SITE_URL or data/profile.json. Verify the public PDF and metadata after publishing.
