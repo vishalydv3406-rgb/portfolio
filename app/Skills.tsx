@@ -49,6 +49,7 @@ const icons = [
   Network,
 ];
 function example(x: Project, s: string) {
+  if (x.study) return x.bullets.find(b=>b.toLowerCase().includes(s.toLowerCase())) ?? x.implementation;
   const specific: Record<string, string> = {
     JavaScript: x.index === 0 ? "Matched tutor quotes against the passages retrieved from each lesson." : "Rendered incoming messages as text and sent separate delivery receipts.",
     "Node.js": x.index === 0 ? "Ran course search and citation checks in the tutor service." : "Ran the chat and lab tests locally with Node.",
@@ -56,7 +57,7 @@ function example(x: Project, s: string) {
     TypeScript: "Built the recruiter’s job and application screens with typed React components.",
     "Socket.IO": "The original board sends room updates over Socket.IO. My work covered the interface and routing.",
     FastAPI: x.index === 1 ? "Served film search and personalized recommendations." : "Exposed document retrieval and paper comparison through the research API.",
-    "Database transactions": work[2].decision,
+    "Database transactions": work[5].decision,
     "Model evaluation": x.testing,
     PyTorch: "Trained sequence models on rolling windows of historical prices.",
     LSTM: "Used a recurrent model to forecast prices from earlier trading sessions.",
@@ -83,14 +84,14 @@ function example(x: Project, s: string) {
     SQLite: "Kept references to papers and pages alongside their passages.",
     "Graph traversal":
       "Followed shared terms between passages to expand the tutor’s retrieval paths.",
-    "Bayesian knowledge tracing": work[0].bullets[2],
+    "Bayesian knowledge tracing": work[2].bullets[2],
     Redux: x.index === 7 ? x.testing : "",
-    JUnit: work[2].bullets[2],
-    "Dynamic programming": work[1].bullets[2],
+    JUnit: work[5].bullets[2],
+    "Dynamic programming": work[3].bullets[2],
     PostgreSQL:
       x.index === 1
         ? "Persisted account sessions and synced viewing progress."
-        : work[2].bullets[1],
+        : work[5].bullets[1],
   };
   return (
     specific[s] ||

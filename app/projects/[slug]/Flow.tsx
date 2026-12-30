@@ -1,6 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
+import profile from "../../../data/profile.json";
 const cases: Record<string, string[]> = {
+  ...Object.fromEntries(profile.projects.filter(p=>p.trace).map(p=>[p.repo,p.trace!])),
   "text-to-learn": [
     "How does BFS start?",
     "Rank passages",

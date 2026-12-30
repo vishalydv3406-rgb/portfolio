@@ -46,7 +46,7 @@ export default function Page() {
           </p>
           <p className="lead">
             I build backend systems and AI tools, then test where they fall
-            short. My projects span tutoring, film recommendations and hiring.
+            short. My projects trace missing payments, compare speech models and check tutor citations.
           </p>
           <div className="school">
             <GraduationCap size={18} />

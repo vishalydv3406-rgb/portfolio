@@ -436,7 +436,47 @@ function Board() {
     </>
   );
 }
+function Replay() {
+  const [rate,set]=useState(6);
+  const money=(n:number)=>"₹"+n.toLocaleString("en-IN");
+  const payout=50000-500*rate;
+  return <>
+    <p>INV-1001 · ₹50,000 invoiced · ₹45,000 received</p>
+    <label>Commission {rate}%<input type="range" min="0" max="12" value={rate} onChange={e=>set(+e.target.value)}/></label>
+    <output>Expected {money(payout)} · {money(Math.abs(payout-45000))} {payout>=45000?"shortfall":"overpayment"}</output>
+    <div className="tags"><button onClick={()=>set(6)}>Original 6%</button><button onClick={()=>set(8)}>Replay at 8%</button></div>
+  </>;
+}
+function Transcript(){
+  const [value,set]=useState("send the voice");
+  const ref=["send","the","invoice"];
+  const words=value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let row=Array.from({length:words.length+1},(_,i)=>i);
+  ref.forEach((word,i)=>{
+    const next=[i+1];
+    words.forEach((w,j)=>next.push(Math.min(next[j]+1,row[j+1]+1,row[j]+Number(word!==w))));
+    row=next;
+  });
+  const edits=row[words.length];
+  return <>
+    <p>Reference · send the invoice</p>
+    <label>Transcript<input type="text" maxLength={120} value={value} onChange={e=>set(e.target.value)}/></label>
+    <output>{edits} word edits · {Math.round(edits/3*100)}% word error rate</output>
+    <div className="tags"><button onClick={()=>set("send the invoice")}>Correct transcript</button><button onClick={()=>set("send invoice")}>Drop a word</button></div>
+  </>;
+}
+function Practice(){
+  const [value,set]=useState("Use a hash map");
+  const [answer,submit]=useState(value);
+  return <>
+    <p>How would you find a pair of numbers that sum to a target?</p>
+    <label>Try a keyword-based follow-up<input type="text" maxLength={200} value={value} onChange={e=>set(e.target.value)}/></label>
+    <button onClick={()=>submit(value)}>Ask follow-up</button>
+    <output>{/hash|map|dictionary/i.test(answer)?"How much extra space does the map need?":/sort|pointer/i.test(answer)?"How would you preserve original indices after sorting?":"What is the time complexity of your approach?"}</output>
+  </>;
+}
 const demos: Record<string, React.ComponentType> = {
+  marginlens: Replay, vaaniai: Transcript, interviewforge: Practice,
   "text-to-learn": Reader,
   "movie-rec": Cinema,
   "java-hireai-portal": Hiring,

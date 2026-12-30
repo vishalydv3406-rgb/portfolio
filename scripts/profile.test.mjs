@@ -6,7 +6,7 @@ const p = read("profile"),
   s = read("stats");
 test("projects have public repository evidence", () => {
   for (const x of p.projects)
-    assert(s.github.repositories.some((r) => r.name === x.repo));
+    if (!x.privateSource) assert(s.github.repositories.some((r) => r.name === x.repo));
 });
 test("difficulty counts match", () => {
   const l = s.leetcode;
@@ -21,7 +21,9 @@ import { calendarLevels } from "./sources.mjs";
 test("distinct routes and complete project evidence", () => {
   assert.equal(new Set(p.projects.map(x => x.repo)).size, p.projects.length);
   for (const x of p.projects) {
-    assert(x.path && x.line > 0 && x.snippet && x.result && x.steps.length);
+    assert(x.result && x.steps.length===3);
+    if(x.privateSource) assert(x.live && !x.snippet && !x.path);
+    else assert(x.path && x.line > 0 && x.snippet);
   }
 });
 test("calendar extraction rejects gaps and keeps the latest 26 weeks", () => {

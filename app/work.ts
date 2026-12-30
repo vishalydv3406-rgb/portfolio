@@ -89,7 +89,7 @@ const details: Record<string, string[]> = {
     "Original canvas component · Local sample drawing",
   ],
 };
-export const work = [
+const catalog = [
   "text-to-learn",
   "movie-rec",
   "java-hireai-portal",
@@ -97,7 +97,7 @@ export const work = [
   "scholarmind-research-assistant",
   "vishal-packet-inspector",
   "cipherlane",
-  "inkflow-whiteboard",
+  "inkflow-whiteboard", "marginlens", "vaaniai", "interviewforge",
 ].map((repo, index) => {
   const project = p.projects.find((x) => x.repo === repo)!;
   const [
@@ -110,7 +110,7 @@ export const work = [
     visual,
     alt,
     caption,
-  ] = details[repo];
+  ] = project.study ?? details[repo];
   return {
     ...project,
     ai: project.ai ?? [],
@@ -125,9 +125,10 @@ export const work = [
     alt,
     caption,
     href: "/projects/" + repo,
-    source: p.github + "/" + repo,
+    source: project.privateSource ? undefined : p.github + "/" + repo,
   };
 });
+export const work = [8,9,0,1,10,2,3,4,5,6,7].map((id,rank)=>({...catalog[id],rank}));
 export type Project = (typeof work)[number];
 export const social = {
   GitHub: p.github,
@@ -144,7 +145,7 @@ export const groups: Record<string, string[]> = {
     "TypeScript",
     "SQL",
   ],
-  "Frontend engineering": ["React", "Redux"],
+  "Frontend engineering": ["React", "Next.js", "Redux"],
   "Backend engineering": [
     "Node.js",
     "Spring Boot",
@@ -152,16 +153,16 @@ export const groups: Record<string, string[]> = {
     "FastAPI",
     "Socket.IO",
     "WebSockets",
-    "Auth0",
+    "Auth0", "Kafka", "FFmpeg",
   ],
-  Databases: ["PostgreSQL", "MongoDB", "SQLite"],
+  Databases: ["PostgreSQL", "MongoDB", "SQLite", "SQLAlchemy"],
   "AI engineering": [
     "RAG",
     "Gemini",
     "Text embeddings",
     "Hybrid search",
     "BM25",
-    "Reciprocal rank fusion",
+    "Reciprocal rank fusion", "Speech recognition", "MiniLM",
   ],
   "Machine learning": [
     "PyTorch",

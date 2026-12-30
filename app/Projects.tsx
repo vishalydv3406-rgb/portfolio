@@ -10,7 +10,7 @@ export function Actions({ x, detail = false }: { x: Project; detail?: boolean })
     <div className="actions">
       {x.live && (
         <a className="btn live" href={x.live}>
-          Live demo <ArrowUpRight size={16} />
+          {x.repo==="java-hireai-portal"?"Portal preview":"Live demo"} <ArrowUpRight size={16} />
         </a>
       )}
       {!detail && (
@@ -18,9 +18,9 @@ export function Actions({ x, detail = false }: { x: Project; detail?: boolean })
           Case study <ArrowRight size={16} />
         </Link>
       )}
-      <a className="source" href={x.source}>
+      {x.source && <a className="source" href={x.source}>
         <Code2 size={17} /> Source code
-      </a>
+      </a>}
     </div>
   );
 }
@@ -31,14 +31,14 @@ export default function Projects() {
       [
         true,
         x.ai.length > 0,
-        [0, 1, 2, 4, 7].includes(x.index),
-        [5, 6].includes(x.index),
+        [0, 1, 2, 4, 7, 8, 9, 10].includes(x.index),
+        [5, 6, 8].includes(x.index),
         !!x.live,
       ][selected],
   );
   function card(x: Project) {
     return (
-      <article key={x.repo} className={x.index < 3 ? "feature" : "compact"}>
+      <article key={x.repo} className={x.rank < 3 ? "feature" : "compact"}>
         <Link
           href={x.href}
           className="visual"
@@ -48,7 +48,7 @@ export default function Projects() {
         </Link>
         <div className="description">
           <div className="meta">
-            <span>0{x.index + 1}</span> / {x.category}
+            <span>{String(x.rank + 1).padStart(2,"0")}</span> / {x.category}
           </div>
           <h3>
             <Link href={x.href}>{x.title}</Link>
@@ -69,8 +69,8 @@ export default function Projects() {
       </article>
     );
   }
-  const main = items.filter((x) => x.index < 3),
-    rest = items.filter((x) => x.index >= 3);
+  const main = items.filter((x) => x.rank < 3),
+    rest = items.filter((x) => x.rank >= 3);
   return (
     <section id="projects" className="wrap section">
       <div className="project-head">
@@ -107,6 +107,17 @@ export default function Projects() {
           <button onClick={() => set(0)}>No matching projects. Show all</button>
         )}
       </div>
+      {selected===0 && <details className="trends archive">
+        <summary>Earlier work · 4 projects</summary>
+        <div className="journal">
+          {[
+            ["Dbms_project","Civic grievance tracker","React, Express and Oracle XE · Track assignments and feedback across six linked tables."],
+            ["insurance_cost_predictor","Insurance cost explorer","Streamlit, scikit-learn and XGBoost · Explore cost estimates and model inputs."],
+            ["e-magazine29","E-magazine","Next.js, Express and MongoDB · Publish articles and manage likes and bookmarks."],
+            ["med-decision-ai","Clinical query interface","React and TypeScript · UI prototype with preset responses and no clinical inference."]
+          ].map(([repo,title,description])=><a key={repo} href={"https://github.com/vishalydv3406-rgb/"+repo}><strong>{title} ↗</strong><span>{description}</span></a>)}
+        </div>
+      </details>}
     </section>
   );
 }

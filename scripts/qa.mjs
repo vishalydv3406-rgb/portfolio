@@ -14,6 +14,11 @@ const report={origin,widths,overflow:[],errors:[],axe:{},cases:[],checks:[]}
 p.on("pageerror",e=>report.errors.push(e.message))
 p.on("console",m=>{if(m.type()==="error")report.errors.push(m.text().slice(0,180))})
 async function scan(name){
+ // Use the same viewport origin so sticky navigation cannot bisect a target after an automated scroll.
+ await p.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}))
+ await p.waitForTimeout(300)
+ const targets=await p.locator(".case, .lab .tags button").evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().height))
+ assert(targets.every(h=>h>=24),name+" target height")
  const result=await new AxeBuilder({page:p}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag21a","wcag22aa"]).analyze()
  report.axe[name]=result.violations.map(v=>[v.id,v.nodes.slice(0,4).map(n=>[n.target,n.failureSummary])])
 }
@@ -42,7 +47,7 @@ try{
  report.checks.push("stats API and dashboard")
  await sizes("home")
  const links=await p.locator("article .case").evaluateAll(a=>a.map(l=>l.href))
- assert.equal(links.length,8)
+ assert.equal(links.length,11)
  assert.deepEqual(await p.locator("a[href^='#']").evaluateAll(as=>as.filter(a=>!a.closest('dialog')&&!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[])
  for(const path of ["/sitemap.xml","/robots.txt","/og.png","/skills.svg"])assert.equal((await p.request.get(origin+path)).status(),200)
  await scan("dark")
@@ -73,7 +78,7 @@ try{
  assert.equal(await p.locator("html").getAttribute("data-theme"),"oled")
  await scan("oled")
  await click("Toggle theme")
- for(const [name,n] of [["AI & ML",4],["Full stack",5],["Systems",2],["Live demos",4],["All",8]]){
+ for(const [name,n] of [["AI & ML",7],["Full stack",8],["Systems",3],["Live demos",8],["All",11]]){
  await click(name);assert.equal(await p.locator("article").count(),n)}
  await p.locator(".quick summary").first().click();await p.locator('.quick p').first().waitFor()
  await click("Topics");await click("Contests");await p.locator(".contest output").waitFor();await scan("contest");await click("Activity")
@@ -96,7 +101,8 @@ try{
  await sizes(url.split('/').pop())
  assert.equal(await p.locator("link[rel=canonical]").getAttribute("href"),url.replace(origin,"https://vishal-yadav-3406.vercel.app"))
  await p.locator(".flow button").last().click();assert.equal(await p.locator(".flow button").last().getAttribute("aria-pressed"),"true")
- await click("Copy code");await p.getByText("Copied ✓",{exact:true}).waitFor()
+ if(await p.locator("#code").count()){await click("Copy code");await p.getByText("Copied ✓",{exact:true}).waitFor()}
+ else assert.equal(await p.locator("main a.source").count(),0)
  const og=await p.locator('meta[property="og:image"]').getAttribute("content")
  const image=await p.request.get(og.replace("https://vishal-yadav-3406.vercel.app",origin))
  assert.equal(image.status(),200);assert(image.headers()["content-type"].includes("image"))

@@ -13,7 +13,7 @@ const entries = [
   {
     title: "Selected projects",
     keys: "strongest featured best top projects portfolio summary",
-    body: "Explore Text to Learn for applied AI, Vishal Rangmanch for algorithms and HireAI for backend engineering.",
+    body: "Explore MarginLens for settlement reconciliation, VaaniAI for multilingual speech and Text to Learn for document retrieval.",
     url: "/#projects",
   },
   {

@@ -68,7 +68,8 @@
       "bullets": [
         "Extended an open-source movie recommender into a searchable archive of 45,421 films with personalized rankings and group recommendations.",
         "Evaluated four ranking methods on held-out MovieLens data for 590 users. Hybrid ranking achieved 0.119 NDCG@10 versus 0.059 for the popularity baseline.",
-        "Implemented a dynamic programming planner behind a FastAPI endpoint to select up to six films within a time budget that includes intermissions."
+        "Implemented a dynamic programming planner behind a FastAPI endpoint to select up to six films within a time budget that includes intermissions.",
+        "Expanded discovery with permission-aware book samples and audio previews alongside film recommendations."
       ],
       "ai": [
         "Recommendation systems",
@@ -113,7 +114,8 @@
       "bullets": [
         "Compared 18 forecasting methods across 99 combinations of stock, lookback window and forecast horizon for 11 US and Indian equities.",
         "Separated model fitting, weighting, calibration and testing chronologically, leaving five observations between stages to limit data leakage.",
-        "Used 2,000 block bootstrap samples per comparison to quantify uncertainty. The full ensemble beat a zero-return baseline in only 7 of 99 settings at the 95% interval level."
+        "Used 2,000 block bootstrap samples per comparison to quantify uncertainty. The full ensemble beat a zero-return baseline in only 7 of 99 settings at the 95% interval level.",
+        "Extended the study to six NSE companies, comparing price inputs, news counts and FinBERT tone across three training seeds."
       ],
       "ai": [
         "Time series forecasting",
@@ -143,7 +145,7 @@
           "Calibrate intervals before testing. Compare paired errors in blocks to preserve some dependence across nearby observations."
         ]
       ],
-      "result": "The paired intervals favored persistence in 20 settings and the ensemble in seven. The remaining intervals included zero. Settings overlap, so the counts are exploratory.",
+      "result": "The paired intervals favored persistence in 20 settings and the ensemble in seven. The remaining intervals included zero. Settings overlap, so the counts are exploratory. In the separate NSE study, the unchanged-close baseline beat the full sentiment LSTM for all six issuers over 392 held-out targets each.",
       "next": "Repeat the frozen evaluation on a later period and adjust for multiple comparisons."
     },
     {
@@ -161,7 +163,8 @@
       "bullets": [
         "Built a React and TypeScript job portal backed by a Java Spring Boot API with distinct permissions for candidates, recruiters and administrators.",
         "Prevented duplicate applications with a unique PostgreSQL index on job and candidate IDs. Checked job status and resume ownership in the same transaction.",
-        "Tested valid and invalid application status changes with JUnit and used Spring Data JPA to filter jobs by location, salary, experience and work mode."
+        "Tested valid and invalid application status changes with JUnit and used Spring Data JPA to filter jobs by location, salary, experience and work mode.",
+        "Added a Match lab for keyword comparison and optional in-browser MiniLM similarity, plus Apache Tika parsing for uploaded résumés."
       ],
       "summary": "A hiring portal with separate workflows for recruiters, candidates and administrators.",
       "image": "",
@@ -184,7 +187,8 @@
       "next": "Test simultaneous submissions for the same position.",
       "path": "backend/src/main/java/com/hireai/application/service/ApplicationService.java",
       "line": 52,
-      "snippet": "if (job.getStatus() != Job.JobStatus.PUBLISHED) {\n    throw new BusinessException(\"This job posting is not currently accepting applications\");\n}\n\nif (applicationRepository.existsByJobIdAndCandidateId(job.getId(), candidate.getId())) {\n    throw new ConflictException(\"You have already submitted an application for this position\");\n}"
+      "snippet": "if (job.getStatus() != Job.JobStatus.PUBLISHED) {\n    throw new BusinessException(\"This job posting is not currently accepting applications\");\n}\n\nif (applicationRepository.existsByJobIdAndCandidateId(job.getId(), candidate.getId())) {\n    throw new ConflictException(\"You have already submitted an application for this position\");\n}",
+      "live": "https://java-hireai-portal.vercel.app"
     },
     {
       "title": "ScholarMind",
@@ -333,6 +337,191 @@
       "path": "frontend/src/App.js",
       "line": 15,
       "snippet": "const routes = [\n  { path: \"/\", element: <Home />, navbar: true },\n  { path: \"/login\", element: <Login />, navbar: true },\n  { path: \"/register\", element: <Registration />, navbar: true },\n  { path: \"/workspace\", element: <WorkspacePage />, navbar: false },\n  { path: \"/canvas/:canvasId\", element: <CanvasPage />, navbar: false },\n  { path: \"/profile\", element: <Profile />, navbar: false },\n];"
+    },
+    {
+      "repo": "marginlens",
+      "title": "MarginLens",
+      "stack": [
+        "Python",
+        "Next.js",
+        "PostgreSQL",
+        "Spring Boot",
+        "Kafka"
+      ],
+      "ai": [
+        "Hybrid search",
+        "Text embeddings"
+      ],
+      "live": "https://marginlens-three.vercel.app",
+      "summary": "A settlement review tool that traces short payments back to invoices, receipts and contract terms.",
+      "problem": "A payment can arrive in February for a January invoice. Using the latest commission rate can hide a genuine shortfall.",
+      "steps": [
+        [
+          "Invoice",
+          "Select the invoice and its applicable agreement."
+        ],
+        [
+          "Allocation",
+          "Compare expected payout with allocated receipts."
+        ],
+        [
+          "Replay",
+          "Run the same invoice against proposed terms and keep the original intact."
+        ]
+      ],
+      "result": "The hosted demo uses synthetic data in one browser tab. It simulates disputes and recoveries without moving money.",
+      "next": "Evaluate ambiguous allocations against independently reviewed settlements.",
+      "bullets": [
+        "Built a review queue linking settlement differences to contract clauses and payment rows.",
+        "Separated the hosted simulation from the service integration profile for PostgreSQL, Spring Boot and Kafka."
+      ],
+      "path": "",
+      "line": 0,
+      "snippet": "",
+      "privateSource": true,
+      "study": [
+        "Financial systems · Backend",
+        "I built the reconciliation workflow and contract replay so a reviewer can trace a difference down to its source rows.",
+        "Replaying the sample invoice at 8% instead of 6% reduces the gap from ₹2,000 to ₹1,000.",
+        "Keeping replay separate preserves the original evidence. A simulated change cannot settle a real claim.",
+        "For the example invoice, subtract commission from eligible sales, then compare the result to allocated payments. The service profile uses PostgreSQL for team data and Kafka for event delivery.",
+        "The reference case uses ₹50,000 in eligible sales and ₹45,000 in receipts. At 6%, the expected payout is ₹47,000.",
+        "margin",
+        "MarginLens overview for the fictional Monsoon Pantry account",
+        "Hosted demo · Synthetic settlements"
+      ],
+      "trace": [
+        "₹50,000 invoiced",
+        "₹45,000 paid",
+        "₹2,000 gap at 6%",
+        "No approved terms",
+        "Keep payments visible",
+        "Request manual review"
+      ]
+    },
+    {
+      "repo": "vaaniai",
+      "title": "VaaniAI",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "WebSockets",
+        "FFmpeg"
+      ],
+      "ai": [
+        "Gemini",
+        "BM25",
+        "Hybrid search",
+        "Text embeddings",
+        "Speech recognition"
+      ],
+      "live": "https://vaaniai-virid.vercel.app",
+      "summary": "A multilingual workspace for voice conversations, translation and questions about study material.",
+      "problem": "Transcription mistakes can change the meaning of a question before the assistant even sees it.",
+      "steps": [
+        [
+          "Capture",
+          "Record with permission or enter a typed draft."
+        ],
+        [
+          "Review",
+          "Review phrase suggestions and correct the transcript."
+        ],
+        [
+          "Respond",
+          "Send the reviewed text to the selected assistant or translation mode."
+        ]
+      ],
+      "result": "A single synthesized phrase per language cannot establish accuracy for human speakers, dialects or noisy rooms.",
+      "next": "Collect consented recordings across devices and compare error rates by language and noise level.",
+      "bullets": [
+        "Connected speech input, editable transcripts and two-person translation.",
+        "Combined BM25 with optional E5 embeddings for document search and checked citation identifiers before display."
+      ],
+      "path": "ai/metrics.py",
+      "line": 17,
+      "snippet": "def error_rate(reference, hypothesis):\n    row = list(range(len(hypothesis) + 1))\n    for i, a in enumerate(reference, 1):\n        nxt = [i]\n        for j, b in enumerate(hypothesis, 1):\n            nxt.append(min(nxt[-1]+1, row[j]+1, row[j-1]+(a != b)))\n        row = nxt\n    return round(row[-1] / max(1, len(reference)), 4)",
+      "privateSource": false,
+      "study": [
+        "Speech · Applied AI",
+        "I built a speech workflow that lets users compare transcripts, review regional phrases and correct names before sending.",
+        "Speech Lab compares word and character errors against a reference transcript.",
+        "On-device inference keeps recordings local when supported, but model downloads and device speed affect availability.",
+        "FastAPI handles uploaded speech with FFmpeg. Document questions can combine lexical and semantic rankings. The speech evaluation computes edit distance using a rolling row.",
+        "The published synthetic baseline reports 13% word error on one English phrase and 75% on one Tamil phrase. These figures include synthesis and transcription.",
+        "vaani",
+        "VaaniAI multilingual assistant landing page and voice demo",
+        "Live interface · Voice assistant"
+      ],
+      "trace": [
+        "Microphone enabled",
+        "Review draft",
+        "Send edited message",
+        "Permission denied",
+        "Switch to typed input",
+        "Continue without recording"
+      ]
+    },
+    {
+      "repo": "interviewforge",
+      "title": "InterviewForge AI",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Python",
+        "SQLAlchemy"
+      ],
+      "ai": [
+        "Text embeddings",
+        "MiniLM"
+      ],
+      "live": "https://interviewforge-ai-chi.vercel.app",
+      "summary": "An interview practice studio that adapts follow-up questions to a candidate’s explanation.",
+      "problem": "A fixed question list cannot respond to a missing complexity argument or a partially explained trade-off.",
+      "steps": [
+        [
+          "Choose",
+          "Pick a track or coding problem."
+        ],
+        [
+          "Match",
+          "Compare the explanation with the current topic."
+        ],
+        [
+          "Follow up",
+          "Ask a related question or use a track prompt when matching is unavailable."
+        ]
+      ],
+      "result": "The public practice session is separate from the full local studio. Official coding submissions run on the linked judges.",
+      "next": "Compare follow-up relevance with independent human review on unseen answers.",
+      "bullets": [
+        "Built a quick practice workflow with coding prompts, typed answers and follow-ups.",
+        "Added a keyword fallback for unavailable semantic matching and a separate local interview environment."
+      ],
+      "path": "",
+      "line": 0,
+      "snippet": "",
+      "privateSource": true,
+      "study": [
+        "Developer tools · Applied AI",
+        "I built the question routing and fallback logic so practice can continue when the semantic matcher times out.",
+        "Quick practice covers 16 tracks and links to 24 coding problems.",
+        "Keyword matching keeps the session moving but can miss a correct explanation phrased differently.",
+        "Hosted practice sends answer text to a stateless MiniLM matcher. Local practice uses keyword matching. The full studio adds transcripts and reports.",
+        "The portfolio example illustrates routing with a small keyword rule. It does not grade an answer or predict hiring outcomes.",
+        "forge",
+        "InterviewForge practice room with interview tracks and problem library",
+        "Hosted quick practice · Track selection"
+      ],
+      "trace": [
+        "Choose algorithms",
+        "Explain the solution",
+        "Ask about complexity",
+        "Matcher times out",
+        "Check topic keywords",
+        "Use track question"
+      ]
     }
   ],
   "portfolio": "https://vishal-yadav-3406.vercel.app",

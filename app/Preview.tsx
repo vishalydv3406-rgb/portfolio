@@ -86,7 +86,7 @@ export default function Preview({
       {detail && (
         <figcaption>
           {x.caption}
-          {["tutor", "personal", "hire", "cipher", "ink"].includes(graphic) && (
+          {["tutor", "personal", "hire", "cipher", "ink", "margin", "forge", "vaani"].includes(graphic) && (
             <a href={"/" + graphic + ".webp"}>Open full screenshot</a>
           )}
           {graphic === "personal" && <a href="/planner.webp">Open planner</a>}

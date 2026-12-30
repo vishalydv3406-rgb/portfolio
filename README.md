@@ -2,7 +2,7 @@
 
 [Live portfolio](https://vishal-yadav-3406.vercel.app) · [Public résumé](https://vishal-yadav-3406.vercel.app/resume.pdf)
 
-Explore eight projects by specialty, open engineering notes on each card, or follow a skill to its case studies. Each architecture diagram has selectable stages. Press Ctrl+K or Cmd+K for navigation.
+Explore eleven case studies and four earlier projects by specialty, open engineering notes on each card, or follow a skill to its case studies. Each architecture diagram has selectable stages. Press Ctrl+K or Cmd+K for navigation.
 
 ## Local setup
 
@@ -10,7 +10,7 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev`, then open http://localhost:
 
 ## Content
 
-Edit data/profile.json for project evidence. Keep repository slugs stable to preserve URLs. Set display order, captions, roles, evidence and skill groups in app/work.ts. The first three entries there are featured. Keep app/Knot.tsx links aligned. Update the WebP files in public and the examples in data/sample.json from reproducible output. Skill examples live in app/Skills.tsx. Technology marks in public/skills.svg are from [Simple Icons](https://simpleicons.org/) and belong to their respective owners. Replace public/resume.pdf only with the public version. The build runs scripts/sync.mjs to prepare a fallback snapshot.
+Edit data/profile.json for project evidence. Keep repository slugs stable to preserve URLs. Set display order, captions, roles, evidence and skill groups in app/work.ts. The first three entries in the work ordering are featured. Keep privateSource set for private projects and use only public demo material. Keep app/Knot.tsx links aligned. Update the WebP files in public and the examples in data/sample.json from reproducible output. Skill examples live in app/Skills.tsx. Technology marks in public/skills.svg are from [Simple Icons](https://simpleicons.org/) and belong to their respective owners. Replace public/resume.pdf only with the public version. The build runs scripts/sync.mjs to prepare a fallback snapshot.
 
 ## Daily statistics
 

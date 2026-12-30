@@ -63,7 +63,7 @@ export default function Knot() {
       <div className="orbit">
         <canvas aria-hidden ref={canvas} width="1020" height="940" />
       </div>
-      {["Applied AI", "Algorithms", "Backend"].map((s, i) => (
+      {["Backend", "Speech AI", "Retrieval"].map((s, i) => (
         <a key={s} href={work[i].href} className={"node n" + i}>
           <i />
           {s}

@@ -476,3 +476,5 @@ summary {
 
 html.switching-theme *,html.switching-theme *::before,html.switching-theme *::after {transition:none!important}
 .lab small a {text-decoration:underline;text-underline-offset:3px}
+
+.lab output {display:block;margin:18px 0;color:var(--accent);font-weight:600}

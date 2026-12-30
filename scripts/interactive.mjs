@@ -60,7 +60,7 @@ try {
   await p.locator("iframe").waitFor();
   await p.keyboard.press("Escape");
   console.log("Assistant, trends, timeline, notes and recruiter mode passed");
-  for (const { repo } of projects) {
+  for (const { repo, study } of projects) {
     await open("/projects/" + repo);
     await sizes();
     await button("Failure scenario").click();
@@ -87,6 +87,12 @@ try {
     if (repo === "inkflow-whiteboard") {
       await button("Add diamond").click();
       assert.equal(await lab.locator("path").count(), 1);
+    }
+    if(study){
+      await lab.locator("button").last().click()
+      assert((await lab.locator("output").innerText()).length>0)
+      console.log(repo,"interactive example OK")
+      continue
     }
     const video = await p.request.get(base + "/demos/" + repo + ".mp4");
     assert(video.ok());

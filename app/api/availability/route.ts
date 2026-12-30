@@ -1,5 +1,5 @@
 import { work } from "../../work";
-import p from "../../../data/profile.json";
+
 export const revalidate = 86400;
 export const dynamic = "force-static";
 async function check(url: string) {
@@ -46,7 +46,7 @@ export async function GET() {
       work.map(async (x) => ({
         repo: x.repo,
         demo: x.live ? await check(x.live) : null,
-        source: await check(p.github + "/" + x.repo),
+        source: x.source ? await check(x.source) : "private",
       })),
     ),
   ]);

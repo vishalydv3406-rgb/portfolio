@@ -42,7 +42,7 @@ export default function Recruiter() {
         </section>
       ))}
       <footer>
-        <Link href="/#projects">All eight projects →</Link>
+        <Link href="/#projects">All {work.length} projects →</Link>
         <Link href="/#coding">Coding practice →</Link>
       </footer>
     </main>

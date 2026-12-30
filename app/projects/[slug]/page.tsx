@@ -65,7 +65,7 @@ export default async function Project({ params }: Props) {
   const { slug } = await params,
     x = work.find((v) => v.repo === slug);
   if (!x) notFound();
-  const next = work[(x.index + 1) % work.length];
+  const next = work[(x.rank + 1) % work.length];
   return (
     <main id="main" className="wrap detail">
       <script
@@ -88,7 +88,7 @@ export default async function Project({ params }: Props) {
         Back to projects
       </Link>
       <div className="meta">
-        Case study 0{x.index + 1} / {x.category}
+        Case study {String(x.rank + 1).padStart(2,"0")} / {x.category}
       </div>
       <h1>
         {x.title}
@@ -101,7 +101,7 @@ export default async function Project({ params }: Props) {
         <aside>
           <nav aria-label="Case study contents">
             <small>On this page</small>
-            {Object.entries(toc).map(([id, label]) => (
+            {Object.entries(toc).filter(([id])=>id!=="code"||x.source).map(([id, label]) => (
               <a key={id} href={"#" + id}>
                 {label}
               </a>
@@ -139,16 +139,16 @@ export default async function Project({ params }: Props) {
           </section>
           <h2 className="labtitle">Playground</h2>
           <Lab key={slug} slug={slug} />
-          <details className="walkthrough"><summary>Watch the silent playground walkthrough</summary>
+          {!x.study && <details className="walkthrough"><summary>Watch the silent playground walkthrough</summary>
             <video controls playsInline muted preload="none" aria-label={x.title + " sample playground walkthrough"} src={"/demos/" + slug + ".mp4"} />
-          </details>
+          </details>}
           <section id="decisions">
             <h2>Design decisions</h2>
             <p>{x.implementation}</p>
             <h3>Trade-offs</h3>
             <p>{x.decision}</p>
           </section>
-          <section id="code">
+          {x.source && <section id="code">
             <h2>Inside the implementation</h2>
             <div className="codebox">
               <div className="bar">
@@ -186,15 +186,14 @@ export default async function Project({ params }: Props) {
                 <pre>{sample.packet}</pre>
               </details>
             )}
-          </section>
+          </section>}
           <section id="results">
             <h2>Results &amp; limitations</h2>
             <p>{x.testing}</p>
             <p>{x.result}</p>
             {x.index === 2 && (
               <p>
-                The résumé match feature includes a default score. I don’t treat
-                it as a validated prediction of candidate suitability.
+                Keyword overlap and semantic similarity do not predict hiring decisions. The hosted API may take time to wake up.
               </p>
             )}
             {x.index === 3 && (
